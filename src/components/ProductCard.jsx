@@ -1,7 +1,7 @@
 import React from "react";
 
 export default function ProductCard({
-  image = "/creatine-card.jpg",
+  image = "./creatine-card.jpg",
   title = ["Creatine", "5000"],
   subtitle = "100% pure micronized",
   price,

@@ -7,7 +7,7 @@ const productsData = {
   "01": {
     name: "وی ایزوله",
     number: "۲۰۰۰",
-    image: "/creatine-orange.jpg",
+    image: "./creatine-orange.jpg",
     accentColor: "#F25A2B",
     feature1Title: "۱۰۰٪ پروتئین وی خالص",
     feature1Desc: "میکروفیلتراسیون جریان متقاطع سرد حاوی ۲۷ گرم پروتئین ایزوله خالص در هر سروینگ بدون قند و چربی.",
@@ -19,7 +19,7 @@ const productsData = {
   "02": {
     name: "پری-ورک‌اوت",
     number: "۳۰۰",
-    image: "/creatine-orange.jpg",
+    image: "./creatine-orange.jpg",
     accentColor: "#F25A2B",
     feature1Title: "ماتریکس تمرکز لیزری",
     feature1Desc: "دوز بالینی با ۳۰۰ میلی‌گرم کافئین خالص، ال-تیروزین و Alpha-GPC برای حداکثر برانگیختگی عصبی.",
@@ -31,7 +31,7 @@ const productsData = {
   "03": {
     name: "کراتین",
     number: "۵۰۰۰",
-    image: "/creatine-orange.jpg",
+    image: "./creatine-orange.jpg",
     accentColor: "#F25A2B",
     feature1Title: "۱۰۰٪ میکرونیزه خالص",
     feature1Desc: "کراتین مونوهیدرات میکرونیزه با ۵ گرم در هر سروینگ، بدون طعم و حلالیت فوری در انواع نوشیدنی‌ها.",
@@ -43,7 +43,7 @@ const productsData = {
   "04": {
     name: "ماتریکس BCAA",
     number: "۸۰۰۰",
-    image: "/creatine-orange.jpg",
+    image: "./creatine-orange.jpg",
     accentColor: "#F25A2B",
     feature1Title: "نسبت تخمیری ۲:۱:۱",
     feature1Desc: "لوسین، ایزولوسین و والین بر پایه تخمیر گیاهی با فراهمی زیستی فوری به همراه کمپلکس الکترولیت‌ها.",

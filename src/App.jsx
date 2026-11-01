@@ -7,7 +7,7 @@ import AboutModal from './components/AboutModal';
 
 export default function App() {
   const [currentView, setCurrentView] = useState('hero'); // 'hero' | 'products'
-  const [productImage, setProductImage] = useState('/creatine-orange.jpg');
+  const [productImage, setProductImage] = useState('./creatine-orange.jpg');
   const [heroIndex, setHeroIndex] = useState(0);
 
   // Cart state
@@ -18,7 +18,7 @@ export default function App() {
       subtitle: "۱۰۰٪ میکرونیزه خالص دارویی",
       price: "۳۹.۹۹ $",
       priceNum: 39.99,
-      image: "/creatine-card.jpg",
+      image: "./creatine-card.jpg",
       quantity: 1,
     }
   ]);

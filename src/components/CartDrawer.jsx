@@ -143,7 +143,7 @@ export default function CartDrawer({
                       {/* Product Thumbnail */}
                       <div className="w-16 h-16 rounded-lg bg-[#10151B] border border-white/5 overflow-hidden flex-shrink-0">
                         <img
-                          src={item.image || "/creatine-card.jpg"}
+                          src={item.image || "./creatine-card.jpg"}
                           alt={item.title}
                           className="w-full h-full object-cover"
                         />
