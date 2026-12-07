@@ -1,7 +1,12 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 
-export default function DarkSlateBackground({ children, image, isHero = false, className = "" }) {
+export default function DarkSlateBackground({
+  children,
+  image,
+  isHero = false,
+  className = "",
+}) {
   const imageRef = useRef(null);
 
   useEffect(() => {
@@ -15,7 +20,7 @@ export default function DarkSlateBackground({ children, image, isHero = false, c
       gsap.fromTo(
         imageRef.current,
         { opacity: 0, scale: 0.96 },
-        { opacity: 0.9, scale: 1, duration: 0.45, ease: "power2.out" }
+        { opacity: 0.9, scale: 1, duration: 0.45, ease: "power2.out" },
       );
 
       // Pure up and down floating animation (bobbing)
@@ -33,8 +38,11 @@ export default function DarkSlateBackground({ children, image, isHero = false, c
 
   return (
     <div
-      className={`relative w-full bg-[#161D25] bg-gradient-to-br from-[#161D25] via-[#1A222B] to-[#1E262F] text-[#F6EBD3] selection:bg-[#F25A2B] selection:text-white ${isHero ? "h-screen max-h-screen overflow-hidden" : "min-h-screen overflow-x-hidden"
-        } ${className}`}
+      className={`relative w-full bg-[#161D25] bg-gradient-to-br from-[#161D25] via-[#1A222B] to-[#1E262F] text-[#F6EBD3] selection:bg-[#F25A2B] selection:text-white ${
+        isHero
+          ? "h-screen max-h-screen overflow-hidden"
+          : "min-h-screen overflow-x-hidden"
+      } ${className}`}
       style={{ fontFamily: "Vazirmatn, Jost, system-ui, sans-serif" }}
       dir="rtl"
     >
@@ -68,7 +76,9 @@ export default function DarkSlateBackground({ children, image, isHero = false, c
       />
 
       {/* global application content container */}
-      <div className={`relative z-10 w-full flex flex-col ${isHero ? "h-screen max-h-screen overflow-hidden" : "min-h-screen"}`}>
+      <div
+        className={`relative z-10 w-full flex flex-col ${isHero ? "h-screen max-h-screen overflow-hidden" : "min-h-screen"}`}
+      >
         {children}
       </div>
     </div>

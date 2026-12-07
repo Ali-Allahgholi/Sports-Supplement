@@ -1,7 +1,10 @@
 import React, { useState, useEffect, useRef } from "react";
 import ProductCard from "./ProductCard";
+import CategorySlider from "./CategorySlider";
 import ProductDetailPage from "./ProductDetailPage";
+import CategoryPage from "./CategoryPage";
 import Footer from "./Footer";
+import SiteHeader from "./SiteHeader";
 import { productRows } from "../data/products";
 import { ArrowRight, Sparkles, ChevronLeft, ShoppingBag, X, Check, Grid, FlaskConical, Award, Users, CheckCircle2, ShieldCheck, Home, Info, User } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -105,7 +108,7 @@ export default function ProductsSection({
 
   return (
     <div
-      className={`relative z-10 w-full min-h-screen px-4 py-8 sm:px-8 lg:px-12 flex flex-col justify-between transition-all duration-450 ease-out ${isExiting
+      className={`relative z-10 w-full min-h-screen px-4 py-4 sm:py-8 sm:px-8 lg:px-12 flex flex-col justify-between transition-all duration-450 ease-out ${isExiting
           ? "opacity-0 translate-y-16 blur-[2px] pointer-events-none"
           : !isMounted
             ? "opacity-0 translate-y-12"
@@ -115,91 +118,25 @@ export default function ProductsSection({
       dir="rtl"
     >
       {/* Top Bar Navigation */}
-      <header className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#2B343D]/80">
-        <div className="flex items-center flex-wrap gap-3">
-          {/* Integrated Header Menu */}
-          <div className="inline-flex items-center gap-1 sm:gap-2 p-1.5 pr-3 pl-2 bg-[#182028]/85 backdrop-blur-md border border-[#2B343D]/90 rounded-full shadow-xl shadow-black/30 hover:border-[#3A4552] transition-colors">
-            {/* Brand Mark (ASN) */}
-            <div
-              onClick={handleExitBackToHero}
-              className="flex items-center gap-2 pl-1.5 text-xs font-bold tracking-wider text-[#F6EBD3] hover:text-white cursor-pointer group transition-colors"
-              title="صفحه اصلی ASN"
-            >
-              <span className="relative inline-block h-[18px] w-[18px] rounded-full border-[1.5px] border-[#F25A2B] transition-transform duration-300 group-hover:scale-110">
-                <i className="absolute left-[3.5px] top-[6px] h-[2px] w-[2px] rounded-full bg-[#F25A2B]" />
-                <i className="absolute right-[3.5px] top-[6px] h-[2px] w-[2px] rounded-full bg-[#F25A2B]" />
-              </span>
-              <span className="font-extrabold tracking-wider">ASN</span>
+      <div className="pb-4 sm:pb-6 border-b border-[#2B343D]/80">
+        <SiteHeader
+          activePage="products"
+          onBrandClick={handleExitBackToHero}
+          onGoHome={handleExitBackToHero}
+          onGoProducts={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onOpenAbout={() => (onOpenAbout ? onOpenAbout("about") : setInfoModal("science"))}
+          onOpenCart={onOpenCart}
+          cartCount={cartCount}
+          user={user}
+          onOpenProfile={onOpenProfile}
+          rightSlot={
+            <div className="hidden sm:flex items-center gap-2 text-xs text-[#8C949C]">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span>۵ لاین تخصصی • ۲۵ فرمولاسیون بالینی</span>
             </div>
-
-            {/* Subtle Vertical Divider */}
-            <span className="h-3.5 w-px bg-[#2B343D]" />
-
-            {/* Navigation Menu */}
-            <nav className="flex items-center gap-1 text-[11px] sm:text-[12px] font-medium">
-              {/* ۱. خانه */}
-              <button
-                onClick={handleExitBackToHero}
-                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[#8C949C] hover:text-[#F6EBD3] hover:bg-[#222A33] transition-all duration-200 cursor-pointer group"
-                title="بازگشت به خانه"
-              >
-                <Home className="w-3.5 h-3.5 text-[#8C949C] group-hover:text-[#F25A2B] transition-colors" />
-                <span>خانه</span>
-              </button>
-
-              {/* ۲. محصولات (فعال) */}
-              <button
-                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-[#222A33] text-[#F6EBD3] font-bold border border-white/10 transition-all duration-200 cursor-pointer group shadow-xs"
-                title="صفحه محصولات (فعال)"
-              >
-                <Grid className="w-3.5 h-3.5 text-[#F25A2B]" />
-                <span>محصولات</span>
-              </button>
-
-              {/* ۳. درباره */}
-              <button
-                onClick={() => (onOpenAbout ? onOpenAbout("about") : setInfoModal("science"))}
-                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[#8C949C] hover:text-[#F6EBD3] hover:bg-[#222A33] transition-all duration-200 cursor-pointer group"
-                title="درباره ASN و پژوهش‌ها"
-              >
-                <Info className="w-3.5 h-3.5 text-[#8C949C] group-hover:text-[#F25A2B] transition-colors" />
-                <span>درباره</span>
-              </button>
-
-              {/* ۴. سبد خرید */}
-              <button
-                onClick={onOpenCart}
-                className="relative flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[#8C949C] hover:text-[#F6EBD3] hover:bg-[#222A33] transition-all duration-200 cursor-pointer group"
-                title="مشاهده سبد خرید"
-              >
-                <ShoppingBag className="w-3.5 h-3.5 text-[#8C949C] group-hover:text-[#F25A2B] transition-colors" />
-                <span>سبد خرید</span>
-                {cartCount > 0 && (
-                  <span className="flex items-center justify-center min-w-[17px] h-[17px] px-1 text-[10px] font-bold text-white bg-[#F25A2B] rounded-full leading-none shadow-xs group-hover:scale-110 transition-transform">
-                    {cartCount}
-                  </span>
-                )}
-              </button>
-
-              {/* ۵. پروفایل */}
-              <button
-                onClick={onOpenProfile}
-                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[#8C949C] hover:text-[#F6EBD3] hover:bg-[#222A33] transition-all duration-200 cursor-pointer group"
-                title={user ? "پنل کاربری" : "ورود یا ثبت‌نام"}
-              >
-                <User className={`w-3.5 h-3.5 transition-colors ${user ? "text-emerald-400" : "text-[#8C949C] group-hover:text-[#F25A2B]"}`} />
-                <span className="max-w-[70px] truncate">{user ? (user.name || "پروفایل") : "پروفایل"}</span>
-              </button>
-            </nav>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 text-xs text-[#8C949C]">
-          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="hidden sm:inline">۵ لاین تخصصی • ۲۵ فرمولاسیون بالینی</span>
-        </div>
-      </header>
+          }
+        />
+      </div>
 
       {/* Main Catalog Header */}
       <div className="py-6 sm:py-8 max-w-[1020px] mx-auto w-full text-right">
@@ -245,19 +182,13 @@ export default function ProductsSection({
               </button>
             </div>
 
-            {/* 5 Cards in this Row - Compact, Tight Spacing */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3 justify-items-center">
-              {row.items.map((prod) => (
-                <ProductCard
-                  key={prod.id}
-                  image={prod.image}
-                  title={prod.title}
-                  subtitle={prod.subtitle}
-                  price={prod.price}
-                  onSelect={() => setSelectedProduct(prod)}
-                />
-              ))}
-            </div>
+            {/* Auto-Sliding Category Carousel (all products in order, seamless loop) */}
+            <CategorySlider
+              items={[...(row.items || []), ...(row.extraItems || [])]}
+              onSelectProduct={(prod) => setSelectedProduct(prod)}
+              intervalMs={4000}
+              initialDelayMs={rowIdx * 550}
+            />
           </section>
         ))}
       </div>
@@ -265,86 +196,34 @@ export default function ProductsSection({
       {/* Store Footer */}
       <Footer />
 
-      {/* Category "See More" Detail Drawer/Modal */}
-      {activeCategoryModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200" dir="rtl">
-          <div
-            className="w-full max-w-2xl bg-gradient-to-br from-[#1C252E] to-[#161D25] border border-[#2B343D] p-6 sm:p-8 rounded-2xl shadow-2xl text-[#F6EBD3] relative animate-in zoom-in-95 duration-200 text-right"
-            style={{ fontFamily: "Vazirmatn, Jost, system-ui, sans-serif" }}
-          >
-            <button
-              onClick={() => setActiveCategoryModal(null)}
-              className="absolute top-5 left-5 text-[#8C949C] hover:text-white transition-colors cursor-pointer"
-              aria-label="بستن پنجره"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.15em] text-[#F25A2B] uppercase mb-1">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>نمای کلی لاین تخصصی</span>
-            </div>
-
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
-              {activeCategoryModal.title}
-            </h3>
-            <p className="text-xs text-[#8C949C] mb-6">
-              {activeCategoryModal.tagline}
-            </p>
-
-            {/* List of 5 items inside category */}
-            <div className="space-y-3 max-h-[50vh] overflow-y-auto pl-1">
-              {activeCategoryModal.items.map((prod) => (
-                <div
-                  key={prod.id}
-                  onClick={() => {
-                    setActiveCategoryModal(null);
-                    setSelectedProduct(prod);
-                  }}
-                  className="flex items-center justify-between p-3 rounded-xl bg-[#161D25] border border-[#2B343D] hover:border-[#F25A2B]/60 transition-colors cursor-pointer group"
-                >
-                  <div className="flex items-center gap-3">
-                    <img src={prod.image} alt="" className="w-12 h-12 rounded-lg object-cover bg-black/40" />
-                    <div>
-                      <h4 className="text-sm font-bold text-white group-hover:text-[#F25A2B] transition-colors">
-                        {prod.title.join(" ")}
-                      </h4>
-                      <p className="text-[11px] text-[#8C949C]">{prod.subtitle}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm font-bold text-[#F25A2B]">{prod.price}</span>
-                    <ChevronLeft className="w-4 h-4 text-[#8C949C] group-hover:-translate-x-0.5 transition-transform" />
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="pt-5 mt-5 border-t border-[#2B343D] flex justify-end">
-              <button
-                onClick={() => setActiveCategoryModal(null)}
-                className="py-2.5 px-6 text-xs font-semibold tracking-wider text-[#8C949C] hover:text-white bg-[#222A33] rounded-lg transition-colors cursor-pointer"
-              >
-                بستن
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Category "See More" Full Page */}
+      <AnimatePresence>
+        {activeCategoryModal && (
+          <CategoryPage
+            category={activeCategoryModal}
+            onClose={() => setActiveCategoryModal(null)}
+            onSelectProduct={(prod) => setSelectedProduct(prod)}
+            onOpenCart={onOpenCart}
+            cartCount={cartCount}
+            user={user}
+            onOpenProfile={onOpenProfile}
+          />
+        )}
+      </AnimatePresence>
 
       {/* Product Detail Page (Pepsi-inspired editorial showcase) */}
       <AnimatePresence>
         {selectedProduct && (
           <ProductDetailPage
             product={selectedProduct}
-            category={productRows.find((row) =>
-              row.items.some((item) => item.id === selectedProduct.id)
+            category={productRows.find(
+              (row) =>
+                row.items.some((item) => item.id === selectedProduct.id) ||
+                row.extraItems?.some((item) => item.id === selectedProduct.id)
             )}
             onClose={() => setSelectedProduct(null)}
             onSelectProduct={(prod) => setSelectedProduct(prod)}
-            onAddToCart={(item) => {
-              if (onAddToCart) onAddToCart(item);
-            }}
+            onAddToCart={(item) => (onAddToCart ? onAddToCart(item) : true)}
             onOpenCart={onOpenCart}
             cartCount={cartCount}
             user={user}

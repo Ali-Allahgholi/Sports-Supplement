@@ -143,6 +143,133 @@ export const productRows = [
         ],
         defaultSizeIndex: 1
       }
+    ],
+    extraItems: [
+      {
+        id: "creatine-alkalyn",
+        image: "./creatine-card.jpg",
+        title: ["کری-آلکالین", "pH ۱۲"],
+        subtitle: "کراتین بافرشده بدون تبدیل به کراتینین",
+        tags: ["بافر pH ۱۲", "۶۰ سروینگ", "بدون نیاز به بارگیری"],
+        price: "۲,۴۶۰,۰۰۰ تومان",
+        priceNum: 2460000,
+        desc: "فرمول بافرشده Kre-Alkalyn با پایداری کامل در اسید معده و جذب مستقیم بدون نیاز به دوره بارگیری.",
+        ingredients: "کراتین مونوهیدرات بافرشده Kre-Alkalyn®، کربنات سدیم دارویی.",
+        servingSize: "۳ گرم",
+        servingsCount: 60,
+        nutrition: [
+          { label: "کری-آلکالین", value: "۳ گرم", sub: "پایداری pH ۱۲" },
+          { label: "تبدیل به کراتینین", value: "۰٪", sub: "جذب کامل" },
+          { label: "کالری", value: "۰", sub: "۰٪ نیاز روزانه" },
+          { label: "قند و چربی", value: "۰ گرم", sub: "۰٪ نیاز روزانه" },
+          { label: "بارگیری", value: "بدون نیاز", sub: "اثرگذاری فوری" }
+        ],
+        sizes: [
+          { label: "۱۸۰ گرم", servings: 60, multiplier: 1 },
+          { label: "۳۶۰ گرم", servings: 120, multiplier: 1.85 }
+        ],
+        defaultSizeIndex: 0
+      },
+      {
+        id: "creatine-ethyl-ester",
+        image: "./creatine-card.jpg",
+        title: ["کراتین CEE", "اتیل استر"],
+        subtitle: "نفوذپذیری سریع غشای سلولی",
+        tags: ["۳ گرم در سرو", "۷۰ سروینگ", "جذب سریع"],
+        price: "۲,۲۸۰,۰۰۰ تومان",
+        priceNum: 2280000,
+        desc: "کراتین متصل به گروه اتیل استر برای عبور مستقیم از غشای لیپیدی سلول‌های عضلانی.",
+        ingredients: "کراتین اتیل استر هیدروکلراید خالص با گرید آزمایشگاهی.",
+        servingSize: "۳ گرم",
+        servingsCount: 70,
+        nutrition: [
+          { label: "کراتین اتیل استر", value: "۳ گرم", sub: "نفوذ لیپیدی" },
+          { label: "کالری", value: "۰", sub: "۰٪ نیاز روزانه" },
+          { label: "کربوهیدرات", value: "۰ گرم", sub: "۰٪ نیاز روزانه" },
+          { label: "احتباس آب", value: "حداقل", sub: "عضله خشک" },
+          { label: "خلوص", value: "۹۹.۵٪", sub: "تاییدیه HPLC" }
+        ],
+        sizes: [
+          { label: "۲۱۰ گرم", servings: 70, multiplier: 1 },
+          { label: "۴۲۰ گرم", servings: 140, multiplier: 1.82 }
+        ],
+        defaultSizeIndex: 0
+      },
+      {
+        id: "creatine-pyruvate",
+        image: "./creatine-card.jpg",
+        title: ["کراتین پیرووات", "پاور"],
+        subtitle: "ترکیب کراتین و اسید پیروویک",
+        tags: ["قدرت + استقامت", "۵۰ سروینگ", "کاتالیزور هوازی"],
+        price: "۲,۵۸۰,۰۰۰ تومان",
+        priceNum: 2580000,
+        desc: "ترکیب سینرژیک کراتین و پیرووات جهت افزایش هم‌زمان توان بی‌هوازی و استقامت هوازی.",
+        ingredients: "کراتین پیرووات خالص (۶۰٪ کراتین، ۴۰٪ اسید پیروویک).",
+        servingSize: "۵ گرم",
+        servingsCount: 50,
+        nutrition: [
+          { label: "کراتین پیرووات", value: "۵ گرم", sub: "دومسیره" },
+          { label: "کراتین فعال", value: "۳ گرم", sub: "انفجار قدرت" },
+          { label: "پیرووات", value: "۲ گرم", sub: "انرژی هوازی" },
+          { label: "قند", value: "۰ گرم", sub: "۰٪ نیاز روزانه" },
+          { label: "انحلال", value: "۱۰۰٪", sub: "فوری" }
+        ],
+        sizes: [
+          { label: "۲۵۰ گرم", servings: 50, multiplier: 1 },
+          { label: "۵۰۰ گرم", servings: 100, multiplier: 1.85 }
+        ],
+        defaultSizeIndex: 0
+      },
+      {
+        id: "creatine-capsules-3000",
+        image: "./creatine-card.jpg",
+        title: ["کپسول کراتین", "۳۰۰۰"],
+        subtitle: "دوز دقیق و حمل آسان",
+        tags: ["۱۲۰ کپسول", "۴۰ سروینگ", "بدون نیاز به شیکر"],
+        price: "۱,۹۸۰,۰۰۰ تومان",
+        priceNum: 1980000,
+        desc: "کپسول‌های کراتین مونوهیدرات میکرونیزه با دوز دقیق برای ورزشکاران در سفر و تمرینات خارج از باشگاه.",
+        ingredients: "کراتین مونوهیدرات میکرونیزه، کپسول گیاهی HPMC.",
+        servingSize: "۴ کپسول",
+        servingsCount: 30,
+        nutrition: [
+          { label: "کراتین مونوهیدرات", value: "۳ گرم", sub: "گرید دارویی" },
+          { label: "کالری", value: "۰", sub: "۰٪ نیاز روزانه" },
+          { label: "نوع کپسول", value: "گیاهی", sub: "حلال و وگان" },
+          { label: "قند و چربی", value: "۰ گرم", sub: "خالص" },
+          { label: "مش پودر", value: "۲۰۰", sub: "جذب سریع" }
+        ],
+        sizes: [
+          { label: "۱۲۰ کپسول", servings: 30, multiplier: 1 },
+          { label: "۲۴۰ کپسول", servings: 60, multiplier: 1.82 }
+        ],
+        defaultSizeIndex: 0
+      },
+      {
+        id: "creatine-gluconate",
+        image: "./creatine-card.jpg",
+        title: ["کراتین گلوکونات", "جذب سریع"],
+        subtitle: "پیوند مولکولی با گلوکز فعال",
+        tags: ["جذب انسولینی", "۶۰ سروینگ", "حجم سلولی"],
+        price: "۲,۳۴۰,۰۰۰ تومان",
+        priceNum: 2340000,
+        desc: "کراتین متصل به مولکول گلوکونات جهت انتقال سریع‌تر به داخل میوسیت‌ها بدون نیاز به قند اضافی.",
+        ingredients: "کراتین گلوکونات خالص میکرونیزه، عصاره دارچین جهت حساسیت انسولینی.",
+        servingSize: "۵ گرم",
+        servingsCount: 60,
+        nutrition: [
+          { label: "کراتین گلوکونات", value: "۵ گرم", sub: "انتقال سریع" },
+          { label: "قند آزاد", value: "۰ گرم", sub: "پیوند مولکولی" },
+          { label: "کالری", value: "۰", sub: "۰٪ نیاز روزانه" },
+          { label: "حلالیت", value: "۹۹٪", sub: "بدون ته‌نشینی" },
+          { label: "خلوص", value: "۹۹.۸٪", sub: "آزمایشگاهی" }
+        ],
+        sizes: [
+          { label: "۳۰۰ گرم", servings: 60, multiplier: 1 },
+          { label: "۶۰۰ گرم", servings: 120, multiplier: 1.84 }
+        ],
+        defaultSizeIndex: 0
+      }
     ]
   },
   {
@@ -278,6 +405,133 @@ export const productRows = [
           { label: "۱.۲ کیلوگرم", servings: 15, multiplier: 0.58 },
           { label: "۲.۴۶ کیلوگرم", servings: 30, multiplier: 1 },
           { label: "۴.۹ کیلوگرم", servings: 60, multiplier: 1.84 }
+        ],
+        defaultSizeIndex: 1
+      }
+    ],
+    extraItems: [
+      {
+        id: "whey-concentrate-gold",
+        image: "./whey-card.jpg",
+        title: ["وی کنسانتره", "گلد ۸۰٪"],
+        subtitle: "پروتئین کامل با طعم و بافت غنی",
+        tags: ["۲۴ گرم پروتئین", "۷۰ سروینگ", "بافت خامه‌ای"],
+        price: "۳,۴۲۰,۰۰۰ تومان",
+        priceNum: 3420000,
+        desc: "پروتئین وی کنسانتره غنی از فاکتورهای رشد طبیعی IGF-1 و ایمونوگلوبولین‌ها با طعم بی‌نظیر.",
+        ingredients: "پروتئین وی کنسانتره WPC80، پودر کاکائو هلندی، لسیتین آفتابگردان، آنزیم لاکتاز.",
+        servingSize: "۳۲ گرم",
+        servingsCount: 70,
+        nutrition: [
+          { label: "پروتئین وی", value: "۲۴ گرم", sub: "۴۸٪ نیاز روزانه" },
+          { label: "انرژی", value: "۱۲۶ kcal", sub: "۶٪ نیاز روزانه" },
+          { label: "کربوهیدرات", value: "۲.۵ گرم", sub: "کمتر از ۱٪" },
+          { label: "چربی", value: "۱.۸ گرم", sub: "طبیعی شیر" },
+          { label: "BCAA", value: "۵.۵ گرم", sub: "ریکاوری" }
+        ],
+        sizes: [
+          { label: "۹۰۰ گرم", servings: 28, multiplier: 0.55 },
+          { label: "۲.۲۷ کیلوگرم", servings: 70, multiplier: 1 }
+        ],
+        defaultSizeIndex: 1
+      },
+      {
+        id: "beef-protein-iso",
+        image: "./whey-card.jpg",
+        title: ["بیف پروتئین", "ایزوله ۳۰۰۰"],
+        subtitle: "پروتئین هیدرولیزشده گوشت فاقد لاکتوز",
+        tags: ["۲۸ گرم پروتئین", "۶۰ سروینگ", "۱۰۰٪ بدون لبنیات"],
+        price: "۳,۷۸۰,۰۰۰ تومان",
+        priceNum: 3780000,
+        desc: "پروتئین ایزوله و هیدرولیزشده گوشت خالص بدون چربی، کلسترول و لاکتوز، مناسب افراد حساس به لبنیات.",
+        ingredients: "پپتیدهای ایزوله گوشت گاو، کراتین طبیعی، اسیدهای آمینه شاخه‌دار.",
+        servingSize: "۳۳ گرم",
+        servingsCount: 60,
+        nutrition: [
+          { label: "پروتئین بیف", value: "۲۸ گرم", sub: "۵۶٪ نیاز روزانه" },
+          { label: "لاکتوز و لبنیات", value: "۰ گرم", sub: "ضد حساسیت" },
+          { label: "چربی و کلسترول", value: "۰ گرم", sub: "پاک و خالص" },
+          { label: "انرژی", value: "۱۱۵ kcal", sub: "۵.۷٪ نیاز روزانه" },
+          { label: "کراتین طبیعی", value: "۲ گرم", sub: "تقویت توان" }
+        ],
+        sizes: [
+          { label: "۱ کیلوگرم", servings: 30, multiplier: 0.58 },
+          { label: "۲ کیلوگرم", servings: 60, multiplier: 1 }
+        ],
+        defaultSizeIndex: 1
+      },
+      {
+        id: "plant-protein-pea",
+        image: "./whey-card.jpg",
+        title: ["پروتئین گیاهی", "وگان پرو"],
+        subtitle: "ترکیب نخود، برنج قهوه‌ای و کینوا",
+        tags: ["۲۵ گرم پروتئین", "۱۰۰٪ وگان", "آمینو کامل"],
+        price: "۳,۱۸۰,۰۰۰ تومان",
+        priceNum: 3180000,
+        desc: "پروتئین گیاهی چندمنبعی با پروفایل اسید آمینه کامل مشابه وی و هضم بسیار سبک.",
+        ingredients: "ایزوله پروتئین نخود فرنگی زرد، پروتئین برنج قهوه‌ای ارگانیک، کینوا، آنزیم‌های گیاهی.",
+        servingSize: "۳۴ گرم",
+        servingsCount: 50,
+        nutrition: [
+          { label: "پروتئین گیاهی", value: "۲۵ گرم", sub: "۵۰٪ نیاز روزانه" },
+          { label: "انرژی", value: "۱۲۰ kcal", sub: "۶٪ نیاز روزانه" },
+          { label: "فیبر رژیمی", value: "۳ گرم", sub: "سلامت گوارش" },
+          { label: "سویا و لبنیات", value: "۰ گرم", sub: "۱۰۰٪ وگان" },
+          { label: "آهن طبیعی", value: "۵ م‌گ", sub: "۲۸٪ نیاز روزانه" }
+        ],
+        sizes: [
+          { label: "۸۵۰ گرم", servings: 25, multiplier: 0.58 },
+          { label: "۱.۷ کیلوگرم", servings: 50, multiplier: 1 }
+        ],
+        defaultSizeIndex: 1
+      },
+      {
+        id: "clear-whey-juice",
+        image: "./whey-card.jpg",
+        title: ["کلیر وی", "آیس‌تی"],
+        subtitle: "پروتئین شفاف با طعم آبمیوه خنک",
+        tags: ["۲۲ گرم پروتئین", "۹۰ کالری", "شفاف و سبک"],
+        price: "۳,۶۶۰,۰۰۰ تومان",
+        priceNum: 3660000,
+        desc: "ایزوله پروتئین شفاف که به‌جای بافت شیری، طعمی شبیه نوشیدنی میوه‌ای خنک و گوارا دارد.",
+        ingredients: "وی ایزوله هیدرولیزشده اسیدی (Clear Whey)، طعم‌دهنده طبیعی هلو و چای سبز.",
+        servingSize: "۲۶ گرم",
+        servingsCount: 40,
+        nutrition: [
+          { label: "پروتئین شفاف", value: "۲۲ گرم", sub: "۴۴٪ نیاز روزانه" },
+          { label: "انرژی", value: "۹۰ kcal", sub: "۴.۵٪ نیاز روزانه" },
+          { label: "چربی", value: "۰ گرم", sub: "فاقد چربی" },
+          { label: "شکر", value: "۰ گرم", sub: "بدون قند" },
+          { label: "بافت نوشیدنی", value: "شفاف", sub: "غیرشیری" }
+        ],
+        sizes: [
+          { label: "۵۲۰ گرم", servings: 20, multiplier: 0.58 },
+          { label: "۱.۰۴ کیلوگرم", servings: 40, multiplier: 1 }
+        ],
+        defaultSizeIndex: 1
+      },
+      {
+        id: "egg-albumin-pure",
+        image: "./whey-card.jpg",
+        title: ["آلبومین تخم‌مرغ", "خالص ۱۰۰٪"],
+        subtitle: "پروتئین با ارزش بیولوژیکی ۱۰۰",
+        tags: ["۲۵ گرم پروتئین", "بدون لاکتوز", "رهایش متوسط"],
+        price: "۳,۱۲۰,۰۰۰ تومان",
+        priceNum: 3120000,
+        desc: "پروتئین خالص سفیده تخم‌مرغ پاستوریزه با رهایش ۳ تا ۴ ساعته و غنی از اسیدهای آمینه گوگرددار.",
+        ingredients: "پودر خالص سفیده تخم‌مرغ پاستوریزه (Egg Albumin)، لسیتین.",
+        servingSize: "۳۰ گرم",
+        servingsCount: 50,
+        nutrition: [
+          { label: "پروتئین آلبومین", value: "۲۵ گرم", sub: "BV ۱۰۰" },
+          { label: "انرژی", value: "۱۰۸ kcal", sub: "۵.۴٪ نیاز روزانه" },
+          { label: "چربی", value: "۰ گرم", sub: "۰٪ نیاز روزانه" },
+          { label: "لاکتوز", value: "۰ گرم", sub: "فاقد شیر" },
+          { label: "رهایش آمینو", value: "۴ ساعت", sub: "متوسط" }
+        ],
+        sizes: [
+          { label: "۷۵۰ گرم", servings: 25, multiplier: 0.58 },
+          { label: "۱.۵ کیلوگرم", servings: 50, multiplier: 1 }
         ],
         defaultSizeIndex: 1
       }
@@ -417,6 +671,133 @@ export const productRows = [
           { label: "۹۶۰ م‌ل", servings: 64, multiplier: 1.82 }
         ],
         defaultSizeIndex: 1
+      }
+    ],
+    extraItems: [
+      {
+        id: "aakg-arginine-4000",
+        image: "./creatine-orange.jpg",
+        title: ["آرژنین AAKG", "۴۰۰۰"],
+        subtitle: "آلفا-کتوگلوتارات خالص عروقی",
+        tags: ["۴۰۰۰ م‌گ", "۶۰ سروینگ", "گشادکننده عروق"],
+        price: "۱,۸۶۰,۰۰۰ تومان",
+        priceNum: 1860000,
+        desc: "ال-آرژنین آلفا-کتوگلوتارات با جذب بالا جهت افزایش تولید اکسید نیتریک و خون‌رسانی به عضلات.",
+        ingredients: "۱۰۰٪ ال-آرژنین آلفا-کتوگلوتارات نسبت ۲:۱.",
+        servingSize: "۴ گرم",
+        servingsCount: 60,
+        nutrition: [
+          { label: "AAKG خالص", value: "۴ گرم", sub: "نسبت ۲:۱" },
+          { label: "کالری", value: "۰", sub: "۰٪ نیاز روزانه" },
+          { label: "کافئین", value: "۰ م‌گ", sub: "فاقد محرک" },
+          { label: "قند", value: "۰ گرم", sub: "۰٪ نیاز روزانه" },
+          { label: "پمپ عروقی", value: "بالا", sub: "اکسید نیتریک" }
+        ],
+        sizes: [
+          { label: "۲۴۰ گرم", servings: 60, multiplier: 1 },
+          { label: "۴۸۰ گرم", servings: 120, multiplier: 1.85 }
+        ],
+        defaultSizeIndex: 0
+      },
+      {
+        id: "thermo-burn-extreme",
+        image: "./creatine-orange.jpg",
+        title: ["ترمو برن", "اکستریم"],
+        subtitle: "کاتالیزور متابولیک و چربی‌سوزی",
+        tags: ["۲۵۰ م‌گ کافئین", "عصاره چای سبز", "۶۰ کپسول"],
+        price: "۲,۱۶۰,۰۰۰ تومان",
+        priceNum: 2160000,
+        desc: "ترکیب ترموژنیک دقیق با کافئین، عصاره چای سبز EGCG، ال-تیروزین و فلفل کاین جهت افزایش کالری‌سوزی.",
+        ingredients: "کافئین طبیعی، عصاره چای سبز (۵۰٪ EGCG)، ال-تیروزین، بیوپپرین، کرومیوم پیکولینات.",
+        servingSize: "۲ کپسول",
+        servingsCount: 30,
+        nutrition: [
+          { label: "کمپلکس ترمو", value: "۸۵۰ م‌گ", sub: "افزایش متابولیسم" },
+          { label: "کافئین طبیعی", value: "۲۵۰ م‌گ", sub: "انرژی کات" },
+          { label: "EGCG چای سبز", value: "۳۰۰ م‌گ", sub: "اکسیداسیون چربی" },
+          { label: "کرومیوم", value: "۲۰۰ مک‌گ", sub: "کنترل اشتها" },
+          { label: "کالری", value: "۰", sub: "پاک" }
+        ],
+        sizes: [
+          { label: "۶۰ کپسول", servings: 30, multiplier: 1 },
+          { label: "۱۲۰ کپسول", servings: 60, multiplier: 1.82 }
+        ],
+        defaultSizeIndex: 0
+      },
+      {
+        id: "taurine-pure-2000",
+        image: "./creatine-orange.jpg",
+        title: ["ال-تائورین", "۲۰۰۰"],
+        subtitle: "اسید آمینه تمرکز و ضد کرامپ",
+        tags: ["۲۰۰۰ م‌گ", "۱۰۰ سروینگ", "پایداری عصبی"],
+        price: "۱,۴۴۰,۰۰۰ تومان",
+        priceNum: 1440000,
+        desc: "تائورین خالص جهت تنظیم فشار اسمزی سلول‌های عضلانی، پیشگیری از گرفتگی و بهبود عملکرد قلبی-عروقی.",
+        ingredients: "۱۰۰٪ ال-تائورین میکرونیزه گرید دارویی.",
+        servingSize: "۲ گرم",
+        servingsCount: 100,
+        nutrition: [
+          { label: "ال-تائورین", value: "۲ گرم", sub: "گرید دارویی" },
+          { label: "کالری", value: "۰", sub: "۰٪ نیاز روزانه" },
+          { label: "کافئین", value: "۰ م‌گ", sub: "آرامش عصبی" },
+          { label: "قند", value: "۰ گرم", sub: "خالص" },
+          { label: "خلوص", value: "۹۹.۹٪", sub: "تاییدیه HPLC" }
+        ],
+        sizes: [
+          { label: "۲۰۰ گرم", servings: 100, multiplier: 1 },
+          { label: "۴۰۰ گرم", servings: 200, multiplier: 1.8 }
+        ],
+        defaultSizeIndex: 0
+      },
+      {
+        id: "tyrosine-focus-1500",
+        image: "./creatine-orange.jpg",
+        title: ["ال-تیروزین", "۱۵۰۰"],
+        subtitle: "پشتیبانی دوپامین و تمرکز ذهنی",
+        tags: ["۱.۵ گرم در سرو", "۸۰ سروینگ", "ضد خستگی ذهنی"],
+        price: "۱,۶۲۰,۰۰۰ تومان",
+        priceNum: 1620000,
+        desc: "پیش‌ساز مستقیم دوپامین و نوراپی‌نفرین برای حفظ تمرکز بالا و واکنش سریع در تمرینات سنگین.",
+        ingredients: "۱۰۰٪ ال-تیروزین تخمیری خالص.",
+        servingSize: "۱.۵ گرم",
+        servingsCount: 80,
+        nutrition: [
+          { label: "ال-تیروزین", value: "۱.۵ گرم", sub: "پیش‌ساز دوپامین" },
+          { label: "کالری", value: "۰", sub: "۰٪ نیاز روزانه" },
+          { label: "محرک مصنوعی", value: "۰", sub: "تمرکز پاک" },
+          { label: "قند", value: "۰ گرم", sub: "۰٪ نیاز روزانه" },
+          { label: "حلالیت", value: "بالا", sub: "میکرونیزه" }
+        ],
+        sizes: [
+          { label: "۱۲۰ گرم", servings: 80, multiplier: 1 },
+          { label: "۲۴۰ گرم", servings: 160, multiplier: 1.82 }
+        ],
+        defaultSizeIndex: 0
+      },
+      {
+        id: "caffeine-tabs-200",
+        image: "./creatine-orange.jpg",
+        title: ["قرص کافئین", "۲۰۰ م‌گ"],
+        subtitle: "انرژی خالص و سریع پیش از تمرین",
+        tags: ["۲۰۰ م‌گ خالص", "۱۰۰ قرص", "بدون کالری"],
+        price: "۱,۱۴۰,۰۰۰ تومان",
+        priceNum: 1140000,
+        desc: "قرص‌های کافئین انهیدروس با دوز استاندارد ۲۰۰ میلی‌گرم برای افزایش هوشیاری، چربی‌سوزی و توان تمرینی.",
+        ingredients: "کافئین انهیدروس دارویی (۲۰۰ م‌گ)، دی‌کلسیم فسفات.",
+        servingSize: "۱ قرص",
+        servingsCount: 100,
+        nutrition: [
+          { label: "کافئین خالص", value: "۲۰۰ م‌گ", sub: "دوز استاندارد" },
+          { label: "کالری", value: "۰", sub: "۰٪ نیاز روزانه" },
+          { label: "قند", value: "۰ گرم", sub: "۰٪ نیاز روزانه" },
+          { label: "زمان اثر", value: "۲۰ دقیقه", sub: "جذب سریع" },
+          { label: "تعداد سرو", value: "۱۰۰", sub: "به‌صرفه" }
+        ],
+        sizes: [
+          { label: "۱۰۰ قرص", servings: 100, multiplier: 1 },
+          { label: "۲۰۰ قرص", servings: 200, multiplier: 1.75 }
+        ],
+        defaultSizeIndex: 0
       }
     ]
   },
@@ -628,6 +1009,83 @@ export const productRows = [
         sizes: [
           { label: "۶۰ قرص", servings: 30, multiplier: 1 },
           { label: "۱۲۰ قرص", servings: 60, multiplier: 1.85 }
+        ],
+        defaultSizeIndex: 0
+      }
+    ],
+    extraItems: [
+      {
+        id: "omega3-ultra-2000",
+        image: "./whey-card.jpg",
+        title: ["امگا ۳ اولترا", "۲۰۰۰"],
+        subtitle: "روغن ماهی تصفیه‌شده مولکولی",
+        tags: ["EPA/DHA بالا", "۹۰ سافت‌ژل", "ضد التهاب مفاصل"],
+        price: "۱,۸۶۰,۰۰۰ تومان",
+        priceNum: 1860000,
+        desc: "اسیدهای چرب ضروری EPA و DHA با تصفیه مولکولی جهت سلامت قلب، کاهش التهاب مفاصل و ریکاوری سریع‌تر.",
+        ingredients: "روغن ماهی آب‌های سرد اقیانوسی، توکوفرول طبیعی (ویتامین E)، پوشش ضد برگشت بوی ماهی.",
+        servingSize: "۲ سافت‌ژل",
+        servingsCount: 45,
+        nutrition: [
+          { label: "روغن ماهی خالص", value: "۲۰۰۰ م‌گ", sub: "تصفیه مولکولی" },
+          { label: "EPA فعال", value: "۸۰۰ م‌گ", sub: "ضد التهاب" },
+          { label: "DHA فعال", value: "۶۰۰ م‌گ", sub: "عملکرد مغز" },
+          { label: "ویتامین E", value: "۲۰ IU", sub: "آنتی‌اکسیدان" },
+          { label: "جیوه و فلزات", value: "۰", sub: "تست آزمایشگاهی" }
+        ],
+        sizes: [
+          { label: "۹۰ سافت‌ژل", servings: 45, multiplier: 1 },
+          { label: "۱۸۰ سافت‌ژل", servings: 90, multiplier: 1.82 }
+        ],
+        defaultSizeIndex: 0
+      },
+      {
+        id: "joint-flex-collagen",
+        image: "./creatine-card.jpg",
+        title: ["جوینت فلکس", "کلاژن پلاس"],
+        subtitle: "کمپلکس ترمیم تاندون و غضروف",
+        tags: ["گلوکوزامین + MSM", "کلاژن نوع II", "۳۰ سروینگ"],
+        price: "۲,۳۴۰,۰۰۰ تومان",
+        priceNum: 2340000,
+        desc: "فرمول جامع محافظت از مفاصل با کلاژن هیدرولیزشده، گلوکوزامین، کندرویتین، MSM و اسید هیالورونیک.",
+        ingredients: "پپتیدهای کلاژن نوع I و II، گلوکوزامین سولفات، کندرویتین، MSM، ویتامین C.",
+        servingSize: "۱۰ گرم",
+        servingsCount: 30,
+        nutrition: [
+          { label: "کلاژن هیدرولیز", value: "۵ گرم", sub: "ترمیم تاندون" },
+          { label: "گلوکوزامین", value: "۱۵۰۰ م‌گ", sub: "سلامت غضروف" },
+          { label: "MSM خالص", value: "۱۰۰۰ م‌گ", sub: "کاهش درد" },
+          { label: "کندرویتین", value: "۸۰۰ م‌گ", sub: "روان‌سازی مفصل" },
+          { label: "ویتامین C", value: "۲۰۰ م‌گ", sub: "سنتز کلاژن" }
+        ],
+        sizes: [
+          { label: "۳۰۰ گرم", servings: 30, multiplier: 1 },
+          { label: "۶۰۰ گرم", servings: 60, multiplier: 1.85 }
+        ],
+        defaultSizeIndex: 0
+      },
+      {
+        id: "magnesium-bisglycinate",
+        image: "./creatine-orange.jpg",
+        title: ["منیزیم کلاته", "بیس‌گلیسینات"],
+        subtitle: "جذب حداکثری بدون ناراحتی گوارشی",
+        tags: ["۴۰۰ م‌گ المنتال", "۹۰ کپسول", "آرامش عضلانی"],
+        price: "۱,۵۶۰,۰۰۰ تومان",
+        priceNum: 1560000,
+        desc: "خالص‌ترین فرم منیزیم کلاته TRAACS برای بهبود کیفیت خواب، رفع گرفتگی عضلات و پشتیبانی از سیستم عصبی.",
+        ingredients: "منیزیم بیس‌گلیسینات کلاته TRAACS®، ویتامین B6 فعال (P-5-P).",
+        servingSize: "۲ کپسول",
+        servingsCount: 45,
+        nutrition: [
+          { label: "منیزیم المنتال", value: "۴۰۰ م‌گ", sub: "۹۵٪ نیاز روزانه" },
+          { label: "فرم کلاته", value: "TRAACS", sub: "جذب ۴ برابری" },
+          { label: "ویتامین B6", value: "۵ م‌گ", sub: "فرم P-5-P" },
+          { label: "کالری", value: "۰", sub: "۰٪ نیاز روزانه" },
+          { label: "گوارش", value: "بسیار ملایم", sub: "بدون اثر ملینی" }
+        ],
+        sizes: [
+          { label: "۹۰ کپسول", servings: 45, multiplier: 1 },
+          { label: "۱۸۰ کپسول", servings: 90, multiplier: 1.8 }
         ],
         defaultSizeIndex: 0
       }

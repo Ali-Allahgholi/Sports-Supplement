@@ -3,6 +3,7 @@ import { X, ShoppingBag, ShieldCheck, Zap, Sparkles, ChevronRight, ChevronLeft, 
 import gsap from "gsap";
 import { AnimatePresence, motion } from "framer-motion";
 import ProductDetailPage from "./ProductDetailPage";
+import SiteHeader from "./SiteHeader";
 import { productRows } from "../data/products";
 
 const heroSlideToProductId = {
@@ -382,109 +383,18 @@ export default function Hero({
       style={{ fontFamily: "Vazirmatn, Jost, system-ui, sans-serif" }}
       dir="rtl"
     >
-      {/* Header (Row 1: auto) - Compact, Right-Oriented in RTL with Integrated Navigation Menu */}
-      <header className="flex items-center justify-start z-30">
-        <div className="inline-flex items-center gap-1 sm:gap-2 p-1.5 pr-3 pl-2 bg-[#182028]/85 backdrop-blur-md border border-[#2B343D]/90 rounded-full shadow-xl shadow-black/30 hover:border-[#3A4552] transition-colors">
-          {/* Brand Mark (ASN) */}
-          <div
-            onClick={() => {
-              if (activeIndex !== 0) {
-                const enterY = -25;
-                const exitY = 25;
-                const exitTl = gsap.timeline({
-                  onComplete: () => {
-                    activeIndexRef.current = 0;
-                    setActiveIndex(0);
-                    if (onProductChange) onProductChange(productsData["01"].image);
-                    if (onIndexChange) onIndexChange(0);
-
-                    const enterTl = gsap.timeline({ defaults: { ease: "power3.out" } });
-                    enterTl
-                      .fromTo(titleRef.current, { y: enterY, opacity: 0, filter: "blur(6px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.45 })
-                      .fromTo(numberRef.current, { y: enterY * 0.8, opacity: 0, filter: "blur(5px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.4 }, "-=0.3")
-                      .fromTo(ctaRef.current, { y: enterY * 0.4, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35 }, "-=0.2")
-                      .fromTo([feature1Ref.current, feature2Ref.current], { y: enterY * 0.5, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.08 }, "-=0.2");
-                  }
-                });
-                exitTl
-                  .to(titleRef.current, { y: exitY, opacity: 0, filter: "blur(5px)", duration: 0.18 })
-                  .to(numberRef.current, { y: exitY * 0.8, opacity: 0, filter: "blur(4px)", duration: 0.16 }, "-=0.1")
-                  .to(ctaRef.current, { y: exitY * 0.4, opacity: 0, duration: 0.14 }, "-=0.1")
-                  .to([feature1Ref.current, feature2Ref.current], { y: exitY * 0.5, opacity: 0, duration: 0.15, stagger: 0.03 }, "-=0.1");
-              }
-            }}
-            className="flex items-center gap-2 pl-1.5 text-xs font-bold tracking-wider text-[#F6EBD3] hover:text-white cursor-pointer group transition-colors"
-            title="صفحه اصلی ASN"
-          >
-            <span className="relative inline-block h-[18px] w-[18px] rounded-full border-[1.5px] border-[#F25A2B] transition-transform duration-300 group-hover:scale-110">
-              <i className="absolute left-[3.5px] top-[6px] h-[2px] w-[2px] rounded-full bg-[#F25A2B]" />
-              <i className="absolute right-[3.5px] top-[6px] h-[2px] w-[2px] rounded-full bg-[#F25A2B]" />
-            </span>
-            <span className="font-extrabold tracking-wider">ASN</span>
-          </div>
-
-          {/* Subtle Vertical Divider */}
-          <span className="h-3.5 w-px bg-[#2B343D]" />
-
-          {/* Navigation Menu */}
-          <nav className="flex items-center gap-1 text-[11px] sm:text-[12px] font-medium">
-            {/* ۱. خانه */}
-            <button
-              onClick={handleGoHome}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-[#222A33] text-[#F6EBD3] font-bold shadow-xs border border-white/10 transition-all duration-200 cursor-pointer"
-              title="صفحه اصلی"
-            >
-              <Home className="w-3.5 h-3.5 text-[#F25A2B]" />
-              <span>خانه</span>
-            </button>
-
-            {/* ۲. محصولات */}
-            <button
-              onClick={handleTransitionToProducts}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[#8C949C] hover:text-[#F6EBD3] hover:bg-[#222A33] transition-all duration-200 cursor-pointer group shadow-xs"
-              title="مشاهده همه محصولات"
-            >
-              <Grid className="w-3.5 h-3.5 text-[#8C949C] group-hover:text-[#F25A2B] transition-colors" />
-              <span className="font-semibold">محصولات</span>
-            </button>
-
-            {/* ۳. درباره */}
-            <button
-              onClick={() => (onOpenAbout ? onOpenAbout("about") : setInfoModal("science"))}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[#8C949C] hover:text-[#F6EBD3] hover:bg-[#222A33] transition-all duration-200 cursor-pointer group"
-              title="درباره ASN و پژوهش‌ها"
-            >
-              <Info className="w-3.5 h-3.5 text-[#8C949C] group-hover:text-[#F25A2B] transition-colors" />
-              <span>درباره</span>
-            </button>
-
-            {/* ۴. سبد خرید */}
-            <button
-              onClick={onOpenCart}
-              className="relative flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[#8C949C] hover:text-[#F6EBD3] hover:bg-[#222A33] transition-all duration-200 cursor-pointer group"
-              title="مشاهده سبد خرید"
-            >
-              <ShoppingBag className="w-3.5 h-3.5 text-[#8C949C] group-hover:text-[#F25A2B] transition-colors" />
-              <span>سبد خرید</span>
-              {cartCount > 0 && (
-                <span className="flex items-center justify-center min-w-[17px] h-[17px] px-1 text-[10px] font-bold text-white bg-[#F25A2B] rounded-full leading-none shadow-xs group-hover:scale-110 transition-transform">
-                  {cartCount}
-                </span>
-              )}
-            </button>
-
-            {/* ۵. پروفایل */}
-            <button
-              onClick={onOpenProfile}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[#8C949C] hover:text-[#F6EBD3] hover:bg-[#222A33] transition-all duration-200 cursor-pointer group"
-              title={user ? "پنل کاربری" : "ورود یا ثبت‌نام"}
-            >
-              <User className={`w-3.5 h-3.5 transition-colors ${user ? "text-emerald-400" : "text-[#8C949C] group-hover:text-[#F25A2B]"}`} />
-              <span className="max-w-[70px] truncate">{user ? (user.name || "پروفایل") : "پروفایل"}</span>
-            </button>
-          </nav>
-        </div>
-      </header>
+      {/* Header (Row 1: auto) */}
+      <SiteHeader
+        activePage="hero"
+        onBrandClick={handleGoHome}
+        onGoHome={handleGoHome}
+        onGoProducts={handleTransitionToProducts}
+        onOpenAbout={() => (onOpenAbout ? onOpenAbout("about") : setInfoModal("science"))}
+        onOpenCart={onOpenCart}
+        cartCount={cartCount}
+        user={user}
+        onOpenProfile={onOpenProfile}
+      />
 
       {/* Main Content Area (Row 2: 1fr) */}
       <div className="flex items-end pb-2 sm:items-center my-auto text-right">

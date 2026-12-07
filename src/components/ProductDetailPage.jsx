@@ -141,7 +141,7 @@ export default function ProductDetailPage({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-40 overflow-y-auto lg:overflow-hidden bg-[#161D25] bg-gradient-to-br from-[#161D25] via-[#19212A] to-[#11171E] text-[#F6EBD3]"
+      className="fixed inset-0 z-[45] overflow-y-auto lg:overflow-hidden bg-[#161D25] bg-gradient-to-br from-[#161D25] via-[#19212A] to-[#11171E] text-[#F6EBD3]"
       style={{ fontFamily: "Vazirmatn, Jost, system-ui, sans-serif" }}
       dir="rtl"
     >
@@ -171,11 +171,11 @@ export default function ProductDetailPage({
               <span className="font-black text-sm tracking-widest">ASN</span>
             </button>
 
-            <span className="h-4 w-px bg-[#2B343D]" />
+            <span className="hidden sm:block h-4 w-px bg-[#2B343D]" />
 
             <button
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8C949C] hover:text-[#F6EBD3] transition-colors cursor-pointer group"
+              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-[#8C949C] hover:text-[#F6EBD3] transition-colors cursor-pointer group"
             >
               <ArrowRight className="w-4 h-4 text-[#F25A2B] transition-transform group-hover:translate-x-0.5" />
               <span>بازگشت به محصولات</span>
