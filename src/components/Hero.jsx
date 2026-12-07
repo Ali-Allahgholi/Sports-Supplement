@@ -1,13 +1,22 @@
 import React, { useState, useEffect, useRef } from "react";
-import { X, ShoppingBag, ShieldCheck, Zap, Sparkles, ChevronRight, ChevronLeft, Grid, Menu, FlaskConical, Award, Users, CheckCircle2, Home, Info } from "lucide-react";
+import { X, ShoppingBag, ShieldCheck, Zap, Sparkles, ChevronRight, ChevronLeft, Grid, Menu, FlaskConical, Award, Users, CheckCircle2, Home, Info, User } from "lucide-react";
 import gsap from "gsap";
 import { AnimatePresence, motion } from "framer-motion";
+import ProductDetailPage from "./ProductDetailPage";
+import { productRows } from "../data/products";
+
+const heroSlideToProductId = {
+  "01": "whey-2000",
+  "02": "pre-workout-300",
+  "03": "creatine-5000",
+  "04": "bcaa-8000",
+};
 
 const productsData = {
   "01": {
     name: "وی ایزوله",
     number: "۲۰۰۰",
-    image: "./creatine-orange.jpg",
+    image: "./whey-card.jpg",
     accentColor: "#F25A2B",
     feature1Title: "۱۰۰٪ پروتئین وی خالص",
     feature1Desc: "میکروفیلتراسیون جریان متقاطع سرد حاوی ۲۷ گرم پروتئین ایزوله خالص در هر سروینگ بدون قند و چربی.",
@@ -31,7 +40,7 @@ const productsData = {
   "03": {
     name: "کراتین",
     number: "۵۰۰۰",
-    image: "./creatine-orange.jpg",
+    image: "./creatine-card.jpg",
     accentColor: "#F25A2B",
     feature1Title: "۱۰۰٪ میکرونیزه خالص",
     feature1Desc: "کراتین مونوهیدرات میکرونیزه با ۵ گرم در هر سروینگ، بدون طعم و حلالیت فوری در انواع نوشیدنی‌ها.",
@@ -65,11 +74,25 @@ export default function Hero({
   cartCount = 0,
   onOpenAbout,
   onAddToCart,
+  user = null,
+  onOpenProfile,
 }) {
   const [activeIndex, setActiveIndex] = useState(initialIndex);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDiscoverOpen, setIsDiscoverOpen] = useState(false);
+  const [selectedHeroProduct, setSelectedHeroProduct] = useState(null);
   const [infoModal, setInfoModal] = useState(null); // 'science' | 'quality' | 'athletes' | null
+
+  const handleOpenHeroProductPage = () => {
+    const targetId = heroSlideToProductId[slides[activeIndex]] || "creatine-5000";
+    for (const row of productRows) {
+      const found = row.items.find((item) => item.id === targetId);
+      if (found) {
+        setSelectedHeroProduct(found);
+        return;
+      }
+    }
+  };
 
   const handleGoHome = () => {
     if (activeIndex !== 0) {
@@ -275,7 +298,7 @@ export default function Hero({
     };
 
     const handleWheel = (e) => {
-      if (isMenuOpen || isDiscoverOpen || infoModal || isExitingToProductsRef.current) return;
+      if (isMenuOpen || isDiscoverOpen || selectedHeroProduct || infoModal || isExitingToProductsRef.current) return;
       if (Date.now() - mountTimeRef.current < 600) return; // Swallow initial inertial events after view transition
       if (Math.abs(e.deltaY) < 25) return;
 
@@ -297,7 +320,7 @@ export default function Hero({
     };
 
     const handleTouchEnd = (e) => {
-      if (isMenuOpen || isDiscoverOpen || infoModal || isExitingToProductsRef.current) return;
+      if (isMenuOpen || isDiscoverOpen || selectedHeroProduct || infoModal || isExitingToProductsRef.current) return;
       if (Date.now() - mountTimeRef.current < 600) return;
 
       const now = Date.now();
@@ -319,7 +342,7 @@ export default function Hero({
     };
 
     const handleKeyDown = (e) => {
-      if (isMenuOpen || isDiscoverOpen || infoModal || isExitingToProductsRef.current) return;
+      if (isMenuOpen || isDiscoverOpen || selectedHeroProduct || infoModal || isExitingToProductsRef.current) return;
 
       const now = Date.now();
       if (isAnimatingRef.current || now - lastWheelTimeRef.current < 850) {
@@ -346,7 +369,7 @@ export default function Hero({
       window.removeEventListener("touchend", handleTouchEnd);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isMenuOpen, isDiscoverOpen, infoModal, onProductChange, onIndexChange, onNavigateToProducts]);
+  }, [isMenuOpen, isDiscoverOpen, selectedHeroProduct, infoModal, onProductChange, onIndexChange, onNavigateToProducts]);
 
   return (
     <section
@@ -408,14 +431,10 @@ export default function Hero({
             {/* ۱. خانه */}
             <button
               onClick={handleGoHome}
-              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
-                activeIndex === 0
-                  ? "bg-[#222A33] text-[#F6EBD3] font-bold shadow-xs border border-white/10"
-                  : "text-[#8C949C] hover:text-[#F6EBD3] hover:bg-[#222A33]"
-              }`}
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-[#222A33] text-[#F6EBD3] font-bold shadow-xs border border-white/10 transition-all duration-200 cursor-pointer"
               title="صفحه اصلی"
             >
-              <Home className={`w-3.5 h-3.5 ${activeIndex === 0 ? "text-[#F25A2B]" : "text-[#8C949C]"}`} />
+              <Home className="w-3.5 h-3.5 text-[#F25A2B]" />
               <span>خانه</span>
             </button>
 
@@ -453,6 +472,16 @@ export default function Hero({
                 </span>
               )}
             </button>
+
+            {/* ۵. پروفایل */}
+            <button
+              onClick={onOpenProfile}
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[#8C949C] hover:text-[#F6EBD3] hover:bg-[#222A33] transition-all duration-200 cursor-pointer group"
+              title={user ? "پنل کاربری" : "ورود یا ثبت‌نام"}
+            >
+              <User className={`w-3.5 h-3.5 transition-colors ${user ? "text-emerald-400" : "text-[#8C949C] group-hover:text-[#F25A2B]"}`} />
+              <span className="max-w-[70px] truncate">{user ? (user.name || "پروفایل") : "پروفایل"}</span>
+            </button>
           </nav>
         </div>
       </header>
@@ -470,7 +499,7 @@ export default function Hero({
 
           <div ref={ctaRef} className="flex items-center gap-4">
             <button
-              onClick={() => setIsDiscoverOpen(true)}
+              onClick={handleOpenHeroProductPage}
               className="inline-flex items-center gap-2 rounded-lg bg-[#F25A2B] px-8 py-3 text-[12px] font-bold text-white hover:bg-[#ff6938] hover:shadow-lg hover:shadow-[#F25A2B]/30 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F6EBD3] cursor-pointer"
             >
               <span>مشاهده مشخصات</span>
@@ -714,8 +743,8 @@ export default function Hero({
                         id: `hero-${currentKey}`,
                         title: `${currentProduct.name} ${currentProduct.number}`,
                         subtitle: currentProduct.feature1Title,
-                        price: "۳۹.۹۹ $",
-                        priceNum: 39.99,
+                        price: "۲,۴۰۰,۰۰۰ تومان",
+                        priceNum: 2400000,
                         image: currentProduct.image
                       });
                     }
@@ -724,7 +753,7 @@ export default function Hero({
                   className="flex-1 inline-flex items-center justify-center gap-2 bg-[#F25A2B] hover:bg-[#ff6938] text-white py-3 px-6 text-xs font-bold tracking-wider rounded-xs transition-all shadow-lg shadow-[#F25A2B]/20 cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4" />
-                  <span>ثبت سفارش آنلاین — ۳۹.۹۹ $</span>
+                  <span>ثبت سفارش آنلاین — ۲,۴۰۰,۰۰۰ تومان</span>
                 </button>
                 <button
                   onClick={() => setIsDiscoverOpen(false)}
@@ -912,6 +941,24 @@ export default function Hero({
               </div>
             </motion.div>
           </motion.div>
+        )}
+      </AnimatePresence>
+      {/* Product Detail Page when clicking "مشاهده مشخصات" */}
+      <AnimatePresence>
+        {selectedHeroProduct && (
+          <ProductDetailPage
+            product={selectedHeroProduct}
+            category={productRows.find((row) =>
+              row.items.some((item) => item.id === selectedHeroProduct.id)
+            )}
+            onClose={() => setSelectedHeroProduct(null)}
+            onSelectProduct={(prod) => setSelectedHeroProduct(prod)}
+            onAddToCart={onAddToCart}
+            onOpenCart={onOpenCart}
+            cartCount={cartCount}
+            user={user}
+            onOpenProfile={onOpenProfile}
+          />
         )}
       </AnimatePresence>
     </section>

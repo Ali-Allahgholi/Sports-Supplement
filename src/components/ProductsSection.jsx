@@ -1,245 +1,10 @@
 import React, { useState, useEffect, useRef } from "react";
 import ProductCard from "./ProductCard";
-import { ArrowRight, Sparkles, ChevronLeft, ShoppingBag, X, Check, Grid, FlaskConical, Award, Users, CheckCircle2, ShieldCheck, Home, Info } from "lucide-react";
+import ProductDetailPage from "./ProductDetailPage";
+import Footer from "./Footer";
+import { productRows } from "../data/products";
+import { ArrowRight, Sparkles, ChevronLeft, ShoppingBag, X, Check, Grid, FlaskConical, Award, Users, CheckCircle2, ShieldCheck, Home, Info, User } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-
-const productRows = [
-  {
-    id: "creatine",
-    title: "سری کراتین",
-    tagline: "ماتریکس بازسازی ATP سلولی و قدرت انفجاری عضلات",
-    items: [
-      {
-        id: "creatine-5000",
-        image: "./creatine-card.jpg",
-        title: ["کراتین", "۵۰۰۰"],
-        subtitle: "۱۰۰٪ میکرونیزه خالص دارویی",
-        tags: ["۵ گرم در هر سرو", "۸۰ سروینگ", "بدون طعم"],
-        price: "۳۹.۹۹ $",
-        desc: "کراتین مونوهیدرات با گرید دارویی و تاییدیه HPLC مهندسی‌شده برای بازسازی حداکثری ATP، افزایش توان و هیدراتاسیون سریع سلولی درون‌تمرینی."
-      },
-      {
-        id: "creatine-hcl",
-        image: "./creatine-card.jpg",
-        title: ["کراتین", "HCL ۲۰۰۰"],
-        subtitle: "هیدروکلراید متمرکز",
-        tags: ["۲ گرم در هر سرو", "۷۵ سروینگ", "بدون احتباس آب و نفخ"],
-        price: "۳۸.۹۹ $",
-        desc: "کراتین هیدروکلراید میکرودوز با حلالیت مولکولی فوق‌العاده بالا و بدون هرگونه ناراحتی گوارشی یا احتباس آب زیرپوستی."
-      },
-      {
-        id: "creatine-creapure",
-        image: "./creatine-card.jpg",
-        title: ["کرامپور", "گلد آلمان"],
-        subtitle: "سنتز خالص دارویی آلمان",
-        tags: ["خلوص ۹۹.۹۹٪", "۱۰۰ سروینگ", "ساخت آلمان"],
-        price: "۴۴.۹۹ $",
-        desc: "خالص‌ترین فرم Creapure در جهان، سنتز شده تحت سخت‌گیرانه‌ترین استانداردهای دارویی برای بارگیری فسفوکراتین فوق خالص."
-      },
-      {
-        id: "creatine-chelate",
-        image: "./creatine-card.jpg",
-        title: ["مگناپاور", "کلات منیزیم"],
-        subtitle: "کراتین پیوندخورده با منیزیم",
-        tags: ["فرم کلاته", "۶۰ سروینگ", "تقویت الکترولیت"],
-        price: "۴۱.۹۹ $",
-        desc: "کراتین پتنت‌شده MagnaPower متصل به منیزیم فعال جهت افزایش مسیرهای جذب و انقباضات پرتوان عضلانی."
-      },
-      {
-        id: "creatine-complex",
-        image: "./creatine-card.jpg",
-        title: ["تری-کراتین", "ماتریکس"],
-        subtitle: "فوران کراتین سه‌مسیره",
-        tags: ["۳ فرم ترکیبی", "۵۰ سروینگ", "حجم‌دهنده سلولی"],
-        price: "۴۵.۹۹ $",
-        desc: "ماتریکس سینرژیک سه‌فازی کراتین ترکیبی از مونوهیدرات، مالات و نیترات جهت رهایش ارگوژنیک پایدار در طول تمرین."
-      }
-    ]
-  },
-  {
-    id: "whey",
-    title: "سری پروتئین وی",
-    tagline: "پپتیدهای فیلتر سرد خالص و احتباس سریع نیتروژن",
-    items: [
-      {
-        id: "whey-2000",
-        image: "./whey-card.jpg",
-        title: ["وی ایزوله", "۲۰۰۰"],
-        subtitle: "ایزوله خالص میکروفیلتر سرد",
-        tags: ["۲۷ گرم پروتئین", "۶۵ سروینگ", "بدون قند و چربی"],
-        price: "۶۴.۹۹ $",
-        desc: "پروتئین وی ایزوله خالص میکروفیلتر شده با جریان متقاطع سرد با چربی و لاکتوز نزدیک به صفر و رهایش فوری نیتروژن پس از تمرین."
-      },
-      {
-        id: "hydro-whey-2500",
-        image: "./whey-card.jpg",
-        title: ["هیدرو وی", "۲۵۰۰"],
-        subtitle: "هیدرولیز شده آنزیمی",
-        tags: ["۳۰ گرم پروتئین", "۵۵ سروینگ", "جذب فوق‌سریع"],
-        price: "۶۹.۹۹ $",
-        desc: "پیوندهای پپتیدی پیش‌هضم شده آنزیمی که جذب فوری به فیبرهای عضلانی تخلیه‌شده را تضمین می‌کنند."
-      },
-      {
-        id: "casein-1800",
-        image: "./whey-card.jpg",
-        title: ["کازئین شبانه", "۱۸۰۰"],
-        subtitle: "میسلار با رهایش آهسته ۸ ساعته",
-        tags: ["۲۴ گرم پروتئین", "۶۰ سروینگ", "ضد کاتابولیک شبانه"],
-        price: "۵۹.۹۹ $",
-        desc: "کازئین میسلار طبیعی که رهایش پیوسته و تدریجی اسیدهای آمینه را در طول ۸ ساعت خواب شبانه فراهم می‌سازد."
-      },
-      {
-        id: "mass-gainer-4500",
-        image: "./whey-card.jpg",
-        title: ["مس گینر", "۴۵۰۰"],
-        subtitle: "کالری پاک از منابع کامل غذایی",
-        tags: ["۵۰ گرم پروتئین", "۱۱۰۰ کالری", "کربوهیدرات پاک"],
-        price: "۶۸.۹۹ $",
-        desc: "گینر تمیز با چگالی بالا متشکل از آرد جو دوسر کامل، پودر سیب‌زمینی شیرین و ایزوله چندمرحله‌ای بدون شکر اضافی."
-      },
-      {
-        id: "post-surge-protein",
-        image: "./whey-card.jpg",
-        title: ["پست سرج", "ماتریکس"],
-        subtitle: "فرمول جامع پروتئین و گلیکوژن",
-        tags: ["۳۵ گرم پروتئین", "۴۰ گرم کربوهیدرات", "الکترولیت‌ها"],
-        price: "۵۴.۹۹ $",
-        desc: "فرمول پس از تمرین همه کاره ترکیبی از ایزوله خالص، دکسترین حلقوی خوش‌جذب و پپتیدهای گلوتامین."
-      }
-    ]
-  },
-  {
-    id: "energy",
-    title: "سری پمپ، انرژی و قبل تمرین",
-    tagline: "تمرکز ذهنی، گشادکننده عروق اکسید نیتریک و استقامت عضلانی",
-    items: [
-      {
-        id: "pre-workout-300",
-        image: "./creatine-orange.jpg",
-        title: ["پری-ورک‌اوت", "۳۰۰"],
-        subtitle: "ماتریکس تمرکز عصبی لیزری",
-        tags: ["۳۰۰ م‌گ کافئین", "۶ گرم سیترولین", "۳۰ سروینگ"],
-        price: "۴۴.۹۹ $",
-        desc: "کاتالیزور قدرتمند حاوی ۳۰۰ میلی‌گرم کافئین طبیعی، Alpha-GPC، ال-تیروزین و ۶۰۰۰ میلی‌گرم ال-سیترولین خالص برای اوج انرژی."
-      },
-      {
-        id: "pump-serum-zero",
-        image: "./creatine-orange.jpg",
-        title: ["پمپ سرم", "زیرو"],
-        subtitle: "اکسید نیتریک فاقد محرک",
-        tags: ["نیتروسیجین پتنت", "۴۰ سروینگ", "فاقد کافئین"],
-        price: "۴۲.۹۹ $",
-        desc: "فرمول اتساع عروقی بدون کافئین با Nitrosigine و گلیسرول HydroMax برای پمپ فوق‌العاده و رگ‌سازی عضلانی."
-      },
-      {
-        id: "citrulline-6000",
-        image: "./creatine-orange.jpg",
-        title: ["سیترولین", "۶۰۰۰"],
-        subtitle: "تخمیری مالات ۲:۱",
-        tags: ["۶ گرم در هر سرو", "۶۰ سروینگ", "هایپرمیا عضلانی"],
-        price: "۳۴.۹۹ $",
-        desc: "ال-سیترولین مالات تخمیری با حداکثر دوز برای افزایش سطح آرژنین خون و اکسیژن‌رسانی بهتر به عضلات."
-      },
-      {
-        id: "beta-alanine-3200",
-        image: "./creatine-orange.jpg",
-        title: ["بتا-آلانین", "۳۲۰۰"],
-        subtitle: "بافر اسید لاکتیک CarnoSyn",
-        tags: ["۳.۲ گرم در سرو", "۹۰ سروینگ", "کارنوزین خالص"],
-        price: "۳۲.۹۹ $",
-        desc: "بتا-آلانین دارای تاییدیه CarnoSyn طراحی‌شده جهت افزایش کارنوزین عضلانی و به تعویق انداختن خستگی در تمرینات پرفشار."
-      },
-      {
-        id: "carnitine-3000",
-        image: "./creatine-orange.jpg",
-        title: ["ال-کارنیتین", "۳۰۰۰"],
-        subtitle: "محلول انتقال اسیدهای چرب",
-        tags: ["۳۰۰۰ میلی‌گرم", "۳۲ سروینگ", "جذب سریع مایع"],
-        price: "۲۷.۹۹ $",
-        desc: "ال-کارنیتین مایع با قدرت بالا جهت تسهیل انتقال اسیدهای چرب به درون میتوکندری و تبدیل چربی به انرژی پاک."
-      }
-    ]
-  },
-  {
-    id: "recovery",
-    title: "سری آمینو و ریکاوری",
-    tagline: "فراهمی زیستی فوری، مهار کاتابولیسم و سلامت مفاصل",
-    items: [
-      {
-        id: "bcaa-8000",
-        image: "./creatine-card.jpg",
-        title: ["بی‌سی‌ای‌ای", "۸۰۰۰"],
-        subtitle: "تخمیری فوری نسبت ۲:۱:۱",
-        tags: ["۸ گرم BCAA", "۵۰ سروینگ", "الکترولیت دریایی"],
-        price: "۳۶.۹۹ $",
-        desc: "اسیدهای آمینه شاخه‌دار بر پایه تخمیر گیاهی تقویت‌شده با الکترولیت‌های دریایی Aquamin و عصاره آب نارگیل."
-      },
-      {
-        id: "eaa-complete-9000",
-        image: "./creatine-card.jpg",
-        title: ["ماتریکس EAA", "۹۰۰۰"],
-        subtitle: "طیف کامل ۹ اسید آمینه ضروری",
-        tags: ["۹ آمینواسید کامل", "۴۵ سروینگ", "تخمیر وگان"],
-        price: "۳۹.۹۹ $",
-        desc: "طیف کامل ۹ اسید آمینه ضروری فرموله شده برای سنتز حداکثری پروتئین عضلانی و جلوگیری از تحلیل عضلات."
-      },
-      {
-        id: "glutamine-1000",
-        image: "./whey-card.jpg",
-        title: ["ال-گلوتامین", "۱۰۰۰"],
-        subtitle: "پپتید ریکاوری تخمیری",
-        tags: ["۵ گرم در هر سرو", "۱۰۰ سروینگ", "تقویت سیستم ایمنی"],
-        price: "۲۹.۹۹ $",
-        desc: "ال-گلوتامین تخمیری فوق خالص حامی ترمیم دیواره روده، بازسازی گلیکوژن و سلامت سیستم دفاعی بدن."
-      },
-      {
-        id: "hmb-1000",
-        image: "./creatine-card.jpg",
-        title: ["سپر HMB", "۱۰۰۰"],
-        subtitle: "متابولیت مهارکننده تحلیل عضلانی",
-        tags: ["۱۰۰۰ میلی‌گرم", "۱۲۰ کپسول", "حفظ عضلات خشک"],
-        price: "۲۸.۹۹ $",
-        desc: "کلسیم بتا-هیدروکسی بتا-متیل‌بوتیرات تایید شده بالینی جهت محافظت از عضلات در دوره‌های کات و رژیم‌های سخت."
-      },
-      {
-        id: "electrolyte-fuel",
-        image: "./creatine-orange.jpg",
-        title: ["الکترولیت", "هیدرا"],
-        subtitle: "هیدراتاسیون با املاح اقیانوسی",
-        tags: ["۵ ماده معدنی یونی", "۶۰ سروینگ", "آبرسانی سریع"],
-        price: "۲۴.۹۹ $",
-        desc: "فرمول هیدراتاسیون پیشرفته با الکترولیت‌های یونی اقیانوسی جهت پیشگیری از گرفتگی عضلات، تعادل مایعات و انعطاف مفاصل."
-      },
-      {
-        id: "ashwagandha-ksm",
-        image: "./creatine-card.jpg",
-        title: ["آشواگاندا", "KSM-66"],
-        subtitle: "عصاره ریشه کامل ارگانیک",
-        tags: ["۶۰۰ میلی‌گرم", "۶۰ کپسول", "تعادل کورتیزول و خواب"],
-        price: "۲۶.۹۹ $",
-        desc: "عصاره ریشه خالص آشواگاندا KSM-66 استاندارد شده بالینی برای کاهش سطح کورتیزول، استرس و بهبود ریکاوری عصبی."
-      },
-      {
-        id: "zma-night-formula",
-        image: "./creatine-orange.jpg",
-        title: ["زد‌ام‌ای شبانه", "خواب عمیق"],
-        subtitle: "کمپلکس آنابولیک ریکاوری",
-        tags: ["روی و منیزیم", "۹۰ کپسول", "خواب عمیق REM"],
-        price: "۲۴.۹۹ $",
-        desc: "روی مونو متیونین، منیزیم آسپارتات و ویتامین B6 جهت ترشح طبیعی هورمون‌های ترمیمی و خواب باکیفیت شبانه."
-      },
-      {
-        id: "multivitamin-elite",
-        image: "./whey-card.jpg",
-        title: ["مولتی الیت", "پرو"],
-        subtitle: "پک ریزمغذی‌های ورزشکاران",
-        tags: ["۳۲ ماده مغذی", "۶۰ سروینگ", "مواد معدنی کلاته"],
-        price: "۳۱.۹۹ $",
-        desc: "مولتی‌ویتامین پیشرفته با املاح کلاته با جذب حداکثری جهت شارژ مجدد آنزیم‌های متابولیک و ایمنی بدن."
-      }
-    ]
-  }
-];
 
 export default function ProductsSection({
   onBackToHero,
@@ -247,6 +12,8 @@ export default function ProductsSection({
   cartCount = 0,
   onOpenAbout,
   onAddToCart,
+  user = null,
+  onOpenProfile,
 }) {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [activeCategoryModal, setActiveCategoryModal] = useState(null);
@@ -277,11 +44,15 @@ export default function ProductsSection({
   // Return to Hero when user scrolls up at the very top of products page
   useEffect(() => {
     let touchStartY = 0;
+    let touchStartScrollY = 0;
+
+    const getScrollTop = () =>
+      window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
 
     const handleWheel = (e) => {
       if (selectedProduct || activeCategoryModal || infoModal || isExitingRef.current) return;
       if (Date.now() - mountTimeRef.current < 600) return; // Ignore initial inertial momentum from Hero
-      if (window.scrollY <= 10 && e.deltaY < -30) {
+      if (getScrollTop() <= 10 && e.deltaY < -30) {
         const now = Date.now();
         if (now - lastWheelTimeRef.current < 1000) return;
         lastWheelTimeRef.current = now;
@@ -291,6 +62,20 @@ export default function ProductsSection({
 
     const handleTouchStart = (e) => {
       touchStartY = e.touches[0].clientY;
+      touchStartScrollY = getScrollTop();
+    };
+
+    const handleTouchMove = (e) => {
+      if (selectedProduct || activeCategoryModal || infoModal || isExitingRef.current) return;
+      if (Date.now() - mountTimeRef.current < 600) return;
+      const currentY = e.touches[0].clientY;
+      const diff = currentY - touchStartY;
+      if (touchStartScrollY <= 12 && getScrollTop() <= 12 && diff > 45) {
+        const now = Date.now();
+        if (now - lastWheelTimeRef.current < 1000) return;
+        lastWheelTimeRef.current = now;
+        handleExitBackToHero();
+      }
     };
 
     const handleTouchEnd = (e) => {
@@ -298,7 +83,7 @@ export default function ProductsSection({
       if (Date.now() - mountTimeRef.current < 600) return;
       const touchEndY = e.changedTouches[0].clientY;
       const diff = touchEndY - touchStartY;
-      if (window.scrollY <= 5 && diff > 50) {
+      if (touchStartScrollY <= 12 && getScrollTop() <= 12 && diff > 45) {
         const now = Date.now();
         if (now - lastWheelTimeRef.current < 1000) return;
         lastWheelTimeRef.current = now;
@@ -308,10 +93,12 @@ export default function ProductsSection({
 
     window.addEventListener("wheel", handleWheel, { passive: true });
     window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, { passive: true });
     window.addEventListener("touchend", handleTouchEnd, { passive: true });
     return () => {
       window.removeEventListener("wheel", handleWheel);
       window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchmove", handleTouchMove);
       window.removeEventListener("touchend", handleTouchEnd);
     };
   }, [selectedProduct, activeCategoryModal, infoModal]);
@@ -363,10 +150,10 @@ export default function ProductsSection({
               {/* ۲. محصولات (فعال) */}
               <button
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-[#F25A2B] text-white font-bold transition-all duration-200 cursor-pointer group shadow-xs"
+                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-[#222A33] text-[#F6EBD3] font-bold border border-white/10 transition-all duration-200 cursor-pointer group shadow-xs"
                 title="صفحه محصولات (فعال)"
               >
-                <Grid className="w-3.5 h-3.5 text-white" />
+                <Grid className="w-3.5 h-3.5 text-[#F25A2B]" />
                 <span>محصولات</span>
               </button>
 
@@ -393,6 +180,16 @@ export default function ProductsSection({
                     {cartCount}
                   </span>
                 )}
+              </button>
+
+              {/* ۵. پروفایل */}
+              <button
+                onClick={onOpenProfile}
+                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[#8C949C] hover:text-[#F6EBD3] hover:bg-[#222A33] transition-all duration-200 cursor-pointer group"
+                title={user ? "پنل کاربری" : "ورود یا ثبت‌نام"}
+              >
+                <User className={`w-3.5 h-3.5 transition-colors ${user ? "text-emerald-400" : "text-[#8C949C] group-hover:text-[#F25A2B]"}`} />
+                <span className="max-w-[70px] truncate">{user ? (user.name || "پروفایل") : "پروفایل"}</span>
               </button>
             </nav>
           </div>
@@ -465,16 +262,8 @@ export default function ProductsSection({
         ))}
       </div>
 
-      {/* Footer Info */}
-      <footer className="pt-6 border-t border-[#2B343D]/60 flex flex-col sm:flex-row items-center justify-between text-xs text-[#8C949C] gap-3">
-        <div className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#F25A2B]" />
-          <span>برای بازگشت به صفحه اصلی به بالا اسکرول کنید یا روی «صفحه اصلی» بزنید</span>
-        </div>
-        <div className="tracking-wide text-[10px] text-[#F6EBD3]/60">
-          تغذیه ورزشی پیشرفته ASN © ۲۰۲۶ • ۵ لاین تخصصی × ۲۵ فرمولاسیون
-        </div>
-      </footer>
+      {/* Store Footer */}
+      <Footer />
 
       {/* Category "See More" Detail Drawer/Modal */}
       {activeCategoryModal && (
@@ -543,81 +332,26 @@ export default function ProductsSection({
         </div>
       )}
 
-      {/* Product Detail Modal */}
-      {selectedProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200" dir="rtl">
-          <div
-            className="w-full max-w-lg bg-gradient-to-br from-[#1C252E] to-[#161D25] border border-[#2B343D] p-6 sm:p-8 rounded-2xl shadow-2xl text-[#F6EBD3] relative animate-in zoom-in-95 duration-200 text-right"
-            style={{ fontFamily: "Vazirmatn, Jost, system-ui, sans-serif" }}
-          >
-            <button
-              onClick={() => setSelectedProduct(null)}
-              className="absolute top-5 left-5 text-[#8C949C] hover:text-white transition-colors cursor-pointer"
-              aria-label="بستن پنجره"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="flex items-center gap-4 mb-5">
-              <img
-                src={selectedProduct.image}
-                alt=""
-                className="w-20 h-20 rounded-xl object-cover bg-black/50 border border-[#2B343D]"
-              />
-              <div>
-                <span className="text-[10px] font-bold tracking-[0.15em] text-[#F25A2B] uppercase">
-                  درجه دارویی و آزمایشگاهی
-                </span>
-                <h3 className="text-2xl font-extrabold text-white">
-                  {selectedProduct.title.join(" ")}
-                </h3>
-                <span className="text-lg font-bold text-[#F25A2B]">{selectedProduct.price}</span>
-              </div>
-            </div>
-
-            <p className="text-xs text-[#8C949C] leading-relaxed mb-6">
-              {selectedProduct.desc}
-            </p>
-
-            <div className="flex flex-wrap gap-2 mb-6">
-              {selectedProduct.tags.map((t) => (
-                <span key={t} className="px-3 py-1 rounded-md bg-[#222A33] border border-[#2B343D] text-[11px] text-[#F6EBD3]">
-                  {t}
-                </span>
-              ))}
-            </div>
-
-            <div className="flex gap-3 pt-4 border-t border-[#2B343D]">
-              <button
-                onClick={() => {
-                  if (onAddToCart) {
-                    const priceNum = parseFloat(selectedProduct.price.replace(/[^\d.]/g, "")) || 39.99;
-                    onAddToCart({
-                      id: selectedProduct.id,
-                      title: selectedProduct.title.join(" "),
-                      subtitle: selectedProduct.subtitle,
-                      price: selectedProduct.price,
-                      priceNum: priceNum,
-                      image: selectedProduct.image,
-                    });
-                  }
-                  setSelectedProduct(null);
-                }}
-                className="flex-1 inline-flex items-center justify-center gap-2 bg-[#F25A2B] hover:bg-[#ff6938] text-white py-3 px-6 text-xs font-bold tracking-wider rounded-xs transition-all shadow-lg shadow-[#F25A2B]/25 cursor-pointer"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                <span>افزودن به سبد خرید — {selectedProduct.price}</span>
-              </button>
-              <button
-                onClick={() => setSelectedProduct(null)}
-                className="py-3 px-5 text-xs font-medium text-[#8C949C] hover:text-white bg-[#222A33] rounded-xs transition-colors cursor-pointer"
-              >
-                بستن
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Product Detail Page (Pepsi-inspired editorial showcase) */}
+      <AnimatePresence>
+        {selectedProduct && (
+          <ProductDetailPage
+            product={selectedProduct}
+            category={productRows.find((row) =>
+              row.items.some((item) => item.id === selectedProduct.id)
+            )}
+            onClose={() => setSelectedProduct(null)}
+            onSelectProduct={(prod) => setSelectedProduct(prod)}
+            onAddToCart={(item) => {
+              if (onAddToCart) onAddToCart(item);
+            }}
+            onOpenCart={onOpenCart}
+            cartCount={cartCount}
+            user={user}
+            onOpenProfile={onOpenProfile}
+          />
+        )}
+      </AnimatePresence>
 
       {/* Information Modals (Science, Quality, Athletes) with Framer Motion */}
       <AnimatePresence>

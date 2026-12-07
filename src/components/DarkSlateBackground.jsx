@@ -11,6 +11,13 @@ export default function DarkSlateBackground({ children, image, isHero = false, c
       // Keep perfect vertical centering while animating vertical float
       gsap.set(imageRef.current, { yPercent: -50, y: 0 });
 
+      // Smooth fade-in when switching product image
+      gsap.fromTo(
+        imageRef.current,
+        { opacity: 0, scale: 0.96 },
+        { opacity: 0.9, scale: 1, duration: 0.45, ease: "power2.out" }
+      );
+
       // Pure up and down floating animation (bobbing)
       gsap.to(imageRef.current, {
         y: -24,

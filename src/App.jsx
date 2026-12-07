@@ -1,51 +1,57 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import DarkSlateBackground from './components/DarkSlateBackground';
 import Hero from './components/Hero';
 import ProductsSection from './components/ProductsSection';
 import CartDrawer from './components/CartDrawer';
-import AboutModal from './components/AboutModal';
+import AuthPage from './components/AuthPage';
+import UserPanelPage from './components/UserPanelPage';
 
 export default function App() {
   const [currentView, setCurrentView] = useState('hero'); // 'hero' | 'products'
-  const [productImage, setProductImage] = useState('./creatine-orange.jpg');
+  const [productImage, setProductImage] = useState('./whey-card.jpg');
   const [heroIndex, setHeroIndex] = useState(0);
 
-  // Cart state
-  const [cartItems, setCartItems] = useState([
-    {
-      id: "creatine-5000",
-      title: "کراتین ۵۰۰۰",
-      subtitle: "۱۰۰٪ میکرونیزه خالص دارویی",
-      price: "۳۹.۹۹ $",
-      priceNum: 39.99,
-      image: "./creatine-card.jpg",
-      quantity: 1,
+  // User / Guest state (null = Guest)
+  const [user, setUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem('asn_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
     }
-  ]);
+  });
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [isUserPanelOpen, setIsUserPanelOpen] = useState(false);
+  const [pendingCartProduct, setPendingCartProduct] = useState(null);
+  const [toastMessage, setToastMessage] = useState('');
+
+  // Orders history
+  const [orders, setOrders] = useState([]);
+
+  // Cart state (starts empty for guest)
+  const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
 
-  // About modal state
-  const [isAboutOpen, setIsAboutOpen] = useState(false);
-  const [aboutInitialTab, setAboutInitialTab] = useState('about');
+  useEffect(() => {
+    try {
+      if (user) {
+        localStorage.setItem('asn_user', JSON.stringify(user));
+      } else {
+        localStorage.removeItem('asn_user');
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [user]);
 
-  const handleNavigateToProducts = (slideIndex = 3) => {
-    setHeroIndex(slideIndex);
-    setCurrentView('products');
-    window.scrollTo({ top: 0, behavior: 'instant' });
+  const showToast = (msg) => {
+    setToastMessage(msg);
+    setTimeout(() => {
+      setToastMessage('');
+    }, 3000);
   };
 
-  const handleBackToHero = () => {
-    // Return to the last viewed hero slide (preserves slide 4 / index 3)
-    setCurrentView('hero');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  };
-
-  const handleOpenAbout = (tab = 'about') => {
-    setAboutInitialTab(tab);
-    setIsAboutOpen(true);
-  };
-
-  const handleAddToCart = (product) => {
+  const addItemToCartState = (product) => {
     setCartItems((prev) => {
       const existingIndex = prev.findIndex((item) => item.id === product.id);
       if (existingIndex > -1) {
@@ -58,7 +64,67 @@ export default function App() {
       }
       return [...prev, { ...product, quantity: 1 }];
     });
-    setIsCartOpen(true);
+  };
+
+  const handleNavigateToProducts = (slideIndex = 3) => {
+    setHeroIndex(slideIndex);
+    setCurrentView('products');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const handleBackToHero = () => {
+    setCurrentView('hero');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const handleOpenAbout = () => {
+    if (currentView !== 'products') {
+      setCurrentView('products');
+      setTimeout(() => {
+        document.getElementById('store-footer')?.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    } else {
+      document.getElementById('store-footer')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  // Returns true if added immediately, false if redirected to login (guest)
+  const handleAddToCart = (product) => {
+    if (!user) {
+      setPendingCartProduct(product);
+      setIsAuthOpen(true);
+      return false;
+    }
+    addItemToCartState(product);
+    return true;
+  };
+
+  const handleAuthSuccess = (loggedInUser) => {
+    setUser(loggedInUser);
+    setIsAuthOpen(false);
+    if (pendingCartProduct) {
+      const prod = pendingCartProduct;
+      addItemToCartState(prod);
+      setPendingCartProduct(null);
+      showToast(`«${prod.title}» به سبد خرید اضافه شد`);
+    } else {
+      showToast(`خوش آمدید، ${loggedInUser.name}`);
+    }
+  };
+
+  const handleOpenProfile = () => {
+    if (user) {
+      setIsUserPanelOpen(true);
+    } else {
+      setPendingCartProduct(null);
+      setIsAuthOpen(true);
+    }
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    setIsUserPanelOpen(false);
+    showToast('از حساب کاربری خارج شدید (حالت مهمان)');
   };
 
   const handleUpdateQuantity = (id, delta) => {
@@ -83,6 +149,10 @@ export default function App() {
     setCartItems([]);
   };
 
+  const handleOrderComplete = (orderInfo) => {
+    setOrders((prev) => [orderInfo, ...prev]);
+  };
+
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
@@ -98,6 +168,8 @@ export default function App() {
             cartCount={cartCount}
             onOpenAbout={handleOpenAbout}
             onAddToCart={handleAddToCart}
+            user={user}
+            onOpenProfile={handleOpenProfile}
           />
         ) : (
           <ProductsSection
@@ -106,6 +178,8 @@ export default function App() {
             cartCount={cartCount}
             onOpenAbout={handleOpenAbout}
             onAddToCart={handleAddToCart}
+            user={user}
+            onOpenProfile={handleOpenProfile}
           />
         )}
 
@@ -116,6 +190,9 @@ export default function App() {
           onUpdateQuantity={handleUpdateQuantity}
           onRemoveItem={handleRemoveFromCart}
           onClearCart={handleClearCart}
+          onOrderComplete={handleOrderComplete}
+          user={user}
+          onOpenProfile={handleOpenProfile}
           onBrowseProducts={() => {
             setIsCartOpen(false);
             if (currentView !== 'products') {
@@ -124,17 +201,37 @@ export default function App() {
           }}
         />
 
-        <AboutModal
-          isOpen={isAboutOpen}
-          onClose={() => setIsAboutOpen(false)}
-          initialTab={aboutInitialTab}
-          onNavigateToProducts={() => {
-            setIsAboutOpen(false);
-            if (currentView !== 'products') {
-              handleNavigateToProducts();
-            }
+        <AuthPage
+          isOpen={isAuthOpen}
+          onClose={() => {
+            setIsAuthOpen(false);
+            setPendingCartProduct(null);
           }}
+          onAuthSuccess={handleAuthSuccess}
+          pendingProduct={pendingCartProduct}
         />
+
+        <UserPanelPage
+          isOpen={isUserPanelOpen}
+          onClose={() => setIsUserPanelOpen(false)}
+          user={user}
+          onUpdateUser={setUser}
+          onLogout={handleLogout}
+          orders={orders}
+          cartCount={cartCount}
+          onOpenCart={() => setIsCartOpen(true)}
+        />
+
+        {/* Floating Toast Notification */}
+        {toastMessage && (
+          <div
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-2.5 rounded-full bg-[#1C252E] border border-[#F25A2B]/60 text-xs font-bold text-[#F6EBD3] shadow-2xl shadow-black/60 flex items-center gap-2"
+            dir="rtl"
+          >
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            <span>{toastMessage}</span>
+          </div>
+        )}
       </div>
     </DarkSlateBackground>
   );

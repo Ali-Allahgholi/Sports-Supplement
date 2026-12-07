@@ -54,7 +54,9 @@ export default function ProductCard({
             <h2 className="m-0 text-[14px] sm:text-[15px] font-black leading-[1.2] text-[#F6EBD3] group-hover:text-white drop-shadow-sm truncate transition-colors">
               {title[0]}
               <br />
-              <span className="font-bold text-[#F25A2B] text-[12px] tracking-normal">{title[1]}</span>
+              <span className="font-bold text-[#F25A2B] text-[12px] tracking-normal">
+                {title[1]}
+              </span>
             </h2>
             <p className="mt-0.5 text-[9.5px] text-[#8C949C] font-medium line-clamp-1 truncate group-hover:text-[#A8B2BC] transition-colors">
               {subtitle}
