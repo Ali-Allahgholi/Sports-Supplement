@@ -34,20 +34,13 @@
 
 ---
 
-## اجرای محلی و دیپلوی
+## اجرای محلی
 
 ```bash
 git clone https://github.com/Ali-Allahgholi/Sports-Supplement.git
 cd Sports-Supplement
 npm install
 npm run dev
-```
-
-بیلد و انتشار روی GitHub Pages:
-
-```bash
-npm run build
-npm run deploy
 ```
 
 ---
