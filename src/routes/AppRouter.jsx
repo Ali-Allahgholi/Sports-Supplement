@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 // Storefront components
@@ -13,16 +13,27 @@ import UserPanelPage from "../components/UserPanelPage";
 import { useAuth } from "../context/AuthContext";
 import { createOrder } from "../api/orders.api";
 
-// Admin module
-import AdminGuard from "../features/admin/layout/AdminGuard";
-import AdminLayout from "../features/admin/layout/AdminLayout";
-import AdminLoginPage from "../features/admin/pages/AdminLoginPage";
-import DashboardPage from "../features/admin/pages/DashboardPage";
-import ProductsManagePage from "../features/admin/pages/ProductsManagePage";
-import CategoriesManagePage from "../features/admin/pages/CategoriesManagePage";
-import OrdersManagePage from "../features/admin/pages/OrdersManagePage";
-import UsersManagePage from "../features/admin/pages/UsersManagePage";
-import SettingsPage from "../features/admin/pages/SettingsPage";
+// Admin module (lazy-loaded to keep storefront bundle slim)
+const AdminGuard = lazy(() => import("../features/admin/layout/AdminGuard"));
+const AdminLayout = lazy(() => import("../features/admin/layout/AdminLayout"));
+const AdminLoginPage = lazy(() => import("../features/admin/pages/AdminLoginPage"));
+const DashboardPage = lazy(() => import("../features/admin/pages/DashboardPage"));
+const ProductsManagePage = lazy(() => import("../features/admin/pages/ProductsManagePage"));
+const CategoriesManagePage = lazy(() => import("../features/admin/pages/CategoriesManagePage"));
+const OrdersManagePage = lazy(() => import("../features/admin/pages/OrdersManagePage"));
+const UsersManagePage = lazy(() => import("../features/admin/pages/UsersManagePage"));
+const SettingsPage = lazy(() => import("../features/admin/pages/SettingsPage"));
+
+function AdminRouteFallback() {
+  return (
+    <div
+      className="flex min-h-screen items-center justify-center bg-[#161D25] text-sm font-medium text-[#8C949C]"
+      dir="rtl"
+    >
+      در حال بارگذاری پنل مدیریت...
+    </div>
+  );
+}
 
 function StorefrontView() {
   const { user, loginCustomer, updateUser, logout } = useAuth();
@@ -273,15 +284,24 @@ export default function AppRouter() {
         <Route path="/" element={<StorefrontView />} />
 
         {/* Admin public login */}
-        <Route path="/admin/login" element={<AdminLoginPage />} />
+        <Route
+          path="/admin/login"
+          element={
+            <Suspense fallback={<AdminRouteFallback />}>
+              <AdminLoginPage />
+            </Suspense>
+          }
+        />
 
         {/* Admin protected routes */}
         <Route
           path="/admin"
           element={
-            <AdminGuard>
-              <AdminLayout />
-            </AdminGuard>
+            <Suspense fallback={<AdminRouteFallback />}>
+              <AdminGuard>
+                <AdminLayout />
+              </AdminGuard>
+            </Suspense>
           }
         >
           <Route index element={<DashboardPage />} />
