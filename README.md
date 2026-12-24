@@ -22,15 +22,38 @@
 - **سبد خرید و تسویه حساب**: صفحه اختصاصی سبد خرید با محاسبه آنی و اعتبارسنجی تکمیل اطلاعات پروفایل پیش از ثبت سفارش.
 - **حالت مهمان و پنل کاربری**: ورود و ثبت‌نام سریع با شماره موبایل، افزودن خودکار محصول انتخابی مهمان پس از ورود و مدیریت پروفایل و سفارش‌ها.
 - **طراحی واکنش‌گرا**: هدر ثابت در موبایل با منوی کشویی و پشتیبانی کامل از اسکرول لمسی.
+- **پنل مدیریت (Admin Panel)**: پنل ادمین یکپارچه با پالت رنگی فروشگاه در مسیر `/admin` شامل داشبورد آمار، مدیریت محصولات (سایز، تصویر و جدول ارزش غذایی)، دسته‌بندی‌ها، سفارش‌ها، کاربران و تنظیمات فروشگاه.
 
 ---
 
 ## تکنولوژی‌ها
 
 - **React 19** + **Vite 8**
+- **React Router DOM**
 - **Tailwind CSS 3.4**
 - **GSAP** & **Framer Motion**
 - **Lucide React**
+
+---
+
+## مسیرهای پنل ادمین
+
+| مسیر URL | صفحه | دسترسی |
+| --- | --- | --- |
+| `/admin/login` | ورود ادمین | عمومی |
+| `/admin` | داشبورد و آمار کلی | فقط ادمین |
+| `/admin/products` | لیست، افزودن و ویرایش محصولات | فقط ادمین |
+| `/admin/categories` | مدیریت دسته‌بندی‌ها | فقط ادمین |
+| `/admin/orders` | سفارش‌ها و تغییر وضعیت | فقط ادمین |
+| `/admin/users` | لیست کاربران و نقش‌ها | فقط ادمین |
+| `/admin/settings` | تنظیمات فروشگاه | فقط ادمین |
+
+### اطلاعات ورود دمو (حالت Mock)
+
+- **ایمیل یا موبایل:** `admin@asnmokamel.ir` (یا `09120000000`)
+- **رمز عبور:** `admin123`
+
+> داده‌های پنل ادمین فعلاً در `localStorage` ذخیره می‌شوند و لایه `src/api/` برای اتصال بعدی به بک‌اند **Go** آماده شده است.
 
 ---
 
@@ -50,7 +73,14 @@ npm run dev
 ```text
 ├── public/
 ├── src/
-│   ├── components/
+│   ├── api/                             # لایه ارتباط با بک‌اند (فعلاً Mock، آماده اتصال به Go)
+│   │   ├── client.js
+│   │   ├── auth.api.js
+│   │   ├── products.api.js
+│   │   ├── orders.api.js
+│   │   └── users.api.js
+│   ├── components/                      # کامپوننت‌های فروشگاه
+│   │   ├── AboutModal.jsx
 │   │   ├── AuthPage.jsx
 │   │   ├── CartDrawer.jsx
 │   │   ├── CategoryPage.jsx
@@ -63,6 +93,33 @@ npm run dev
 │   │   ├── ProductsSection.jsx
 │   │   ├── SiteHeader.jsx
 │   │   └── UserPanelPage.jsx
+│   ├── context/
+│   │   └── AuthContext.jsx              # مدیریت وضعیت کاربر و ادمین
+│   ├── features/
+│   │   └── admin/                       # ماژول کامل پنل ادمین (/admin)
+│   │       ├── layout/
+│   │       │   ├── AdminLayout.jsx
+│   │       │   ├── AdminSidebar.jsx
+│   │       │   ├── AdminTopbar.jsx
+│   │       │   └── AdminGuard.jsx
+│   │       ├── components/
+│   │       │   ├── StatCard.jsx
+│   │       │   ├── DataTable.jsx
+│   │       │   ├── StatusBadge.jsx
+│   │       │   ├── ConfirmModal.jsx
+│   │       │   └── EmptyState.jsx
+│   │       └── pages/
+│   │           ├── AdminLoginPage.jsx
+│   │           ├── DashboardPage.jsx
+│   │           ├── ProductsManagePage.jsx
+│   │           ├── ProductFormModal.jsx
+│   │           ├── CategoriesManagePage.jsx
+│   │           ├── OrdersManagePage.jsx
+│   │           ├── OrderDetailModal.jsx
+│   │           ├── UsersManagePage.jsx
+│   │           └── SettingsPage.jsx
+│   ├── routes/
+│   │   └── AppRouter.jsx                # تعریف مسیرهای / و /admin/*
 │   ├── data/
 │   │   └── products.js
 │   ├── App.jsx
