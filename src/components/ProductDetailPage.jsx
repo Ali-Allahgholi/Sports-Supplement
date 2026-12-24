@@ -114,7 +114,6 @@ export default function ProductDetailPage({
   const computedPriceNum = Math.round((basePrice * (activeSize?.multiplier || 1)) / 10000) * 10000;
   const computedPriceStr = formatToman(computedPriceNum);
 
-  const categoryItems = category?.items || [product];
 
   const handleBuyNow = () => {
     if (!onAddToCart) return;

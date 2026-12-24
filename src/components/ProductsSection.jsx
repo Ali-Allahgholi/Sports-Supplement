@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useRef } from "react";
-import ProductCard from "./ProductCard";
 import CategorySlider from "./CategorySlider";
 import ProductDetailPage from "./ProductDetailPage";
 import CategoryPage from "./CategoryPage";
 import Footer from "./Footer";
 import SiteHeader from "./SiteHeader";
 import { productRows } from "../data/products";
-import { ArrowRight, Sparkles, ChevronLeft, ShoppingBag, X, Check, Grid, FlaskConical, Award, Users, CheckCircle2, ShieldCheck, Home, Info, User } from "lucide-react";
+import { getCategories, getProducts } from "../api/products.api";
+import { Sparkles, X, Grid, FlaskConical, Award, Users, CheckCircle2, ShieldCheck } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
 export default function ProductsSection({
@@ -18,11 +18,45 @@ export default function ProductsSection({
   user = null,
   onOpenProfile,
 }) {
+  const [catalogRows, setCatalogRows] = useState(productRows);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [activeCategoryModal, setActiveCategoryModal] = useState(null);
   const [infoModal, setInfoModal] = useState(null); // 'science' | 'quality' | 'athletes' | null
   const [isExiting, setIsExiting] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+
+  // Sync storefront catalog with admin API / mock store
+  useEffect(() => {
+    let active = true;
+    Promise.all([getCategories(), getProducts()])
+      .then(([cats, prods]) => {
+        if (!active || !Array.isArray(cats) || !Array.isArray(prods)) return;
+        const activeCats = cats
+          .filter((c) => c.status !== "inactive")
+          .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+        const activeProds = prods.filter((p) => p.status !== "inactive");
+
+        const grouped = activeCats
+          .map((cat) => ({
+            id: cat.id,
+            title: cat.title,
+            tagline: cat.tagline,
+            items: activeProds.filter((p) => p.categoryId === cat.id),
+            extraItems: [],
+          }))
+          .filter((row) => row.items.length > 0);
+
+        if (grouped.length > 0) {
+          setCatalogRows(grouped);
+        }
+      })
+      .catch(() => {
+        // Keep static fallback productRows on network error
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Refs to prevent inertia leaks between views
   const isExitingRef = useRef(false);
@@ -154,7 +188,7 @@ export default function ProductsSection({
 
       {/* 5 DISTINCT ROWS (EACH ROW HAS 5 CARDS AND A "SEE MORE" BUTTON ABOVE IT) */}
       <div className="space-y-10 sm:space-y-12 mb-16 max-w-[1020px] mx-auto w-full">
-        {productRows.map((row, rowIdx) => (
+        {catalogRows.map((row, rowIdx) => (
           <section key={row.id} className="relative">
             {/* Row Header with Category Title & "See more" Button */}
             <div className="flex items-center justify-between pb-2.5 mb-3.5 border-b border-[#2B343D]/70">
@@ -216,7 +250,7 @@ export default function ProductsSection({
         {selectedProduct && (
           <ProductDetailPage
             product={selectedProduct}
-            category={productRows.find(
+            category={catalogRows.find(
               (row) =>
                 row.items.some((item) => item.id === selectedProduct.id) ||
                 row.extraItems?.some((item) => item.id === selectedProduct.id)

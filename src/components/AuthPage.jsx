@@ -2,8 +2,6 @@ import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  X,
-  ArrowRight,
   User,
   Phone,
   LogIn,
