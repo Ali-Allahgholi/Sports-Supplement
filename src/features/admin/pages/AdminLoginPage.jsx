@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../../../context/AuthContext";
 import { DEMO_ADMIN_CREDENTIALS } from "../../../api/auth.api";
+import { USE_MOCK } from "../../../api/client";
 
 export default function AdminLoginPage() {
   const { adminLogin, isAdmin, loading } = useAuth();
@@ -147,39 +148,41 @@ export default function AdminLoginPage() {
           </button>
         </form>
 
-        {/* Demo hint */}
-        <div className="rounded-2xl border border-[#2B343D] bg-[#141B22]/90 p-3.5">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-[11px] font-semibold text-[#F6EBD3]">
-              <Sparkles className="h-3.5 w-3.5 text-[#F25A2B]" />
-              <span>اطلاعات ورود دمو</span>
+        {/* Demo hint (only shown in mock mode) */}
+        {USE_MOCK && (
+          <div className="rounded-2xl border border-[#2B343D] bg-[#141B22]/90 p-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-[11px] font-semibold text-[#F6EBD3]">
+                <Sparkles className="h-3.5 w-3.5 text-[#F25A2B]" />
+                <span>اطلاعات ورود دمو</span>
+              </div>
+              <button
+                type="button"
+                onClick={fillDemo}
+                className="rounded-lg border border-[#F25A2B]/40 bg-[#F25A2B]/15 px-2.5 py-1 text-[10px] font-bold text-[#F25A2B] transition hover:bg-[#F25A2B] hover:text-white"
+              >
+                تکمیل خودکار
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={fillDemo}
-              className="rounded-lg border border-[#F25A2B]/40 bg-[#F25A2B]/15 px-2.5 py-1 text-[10px] font-bold text-[#F25A2B] transition hover:bg-[#F25A2B] hover:text-white"
+            <div
+              className="mt-2 space-y-1 text-[11px] text-[#8C949C]"
+              dir="ltr"
             >
-              تکمیل خودکار
-            </button>
+              <p className="text-left">
+                Email:{" "}
+                <span className="font-mono text-[#F6EBD3]">
+                  {DEMO_ADMIN_CREDENTIALS.identifier}
+                </span>
+              </p>
+              <p className="text-left">
+                Password:{" "}
+                <span className="font-mono text-[#F6EBD3]">
+                  {DEMO_ADMIN_CREDENTIALS.password}
+                </span>
+              </p>
+            </div>
           </div>
-          <div
-            className="mt-2 space-y-1 text-[11px] text-[#8C949C]"
-            dir="ltr"
-          >
-            <p className="text-left">
-              Email:{" "}
-              <span className="font-mono text-[#F6EBD3]">
-                {DEMO_ADMIN_CREDENTIALS.identifier}
-              </span>
-            </p>
-            <p className="text-left">
-              Password:{" "}
-              <span className="font-mono text-[#F6EBD3]">
-                {DEMO_ADMIN_CREDENTIALS.password}
-              </span>
-            </p>
-          </div>
-        </div>
+        )}
 
         {/* Back link */}
         <div className="text-center">
