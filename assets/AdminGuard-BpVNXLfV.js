@@ -1,0 +1,1 @@
+import{t as e,u as t}from"./jsx-runtime-CZMutq4D.js";import{B as n,H as r,R as i}from"./index-C98rhjaF.js";t();var a=e();function o({children:e}){let{user:t,isAdmin:o}=r(),s=n();return!t||!o?(0,a.jsx)(i,{to:`/admin/login`,replace:!0,state:{from:s.pathname}}):e}export{o as default};
