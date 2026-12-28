@@ -65,7 +65,7 @@ export default function DarkSlateBackground({
           src={image}
           alt="مکمل ورزشی ASN"
           aria-hidden="true"
-          className="pointer-events-none fixed left-[-30%] top-1/2 h-full object-cover opacity-90 mix-blend-lighten sm:left-[4%] sm:h-[118%] [mask-image:radial-gradient(ellipse_at_50%_50%,#000_52%,transparent_78%)] will-change-transform"
+          className="pointer-events-none fixed hidden left-[4%] top-1/2 h-[118%] object-cover opacity-90 mix-blend-lighten sm:block [mask-image:radial-gradient(ellipse_at_50%_50%,#000_52%,transparent_78%)] will-change-transform"
         />
       )}
 

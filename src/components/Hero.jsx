@@ -83,15 +83,60 @@ export default function Hero({
   const [isDiscoverOpen, setIsDiscoverOpen] = useState(false);
   const [selectedHeroProduct, setSelectedHeroProduct] = useState(null);
   const [infoModal, setInfoModal] = useState(null); // 'science' | 'quality' | 'athletes' | null
+  const mobileSwiperRef = useRef(null);
 
-  const handleOpenHeroProductPage = () => {
-    const targetId = heroSlideToProductId[slides[activeIndex]] || "creatine-5000";
+  const handleOpenHeroProductPage = (slideKey = slides[activeIndex]) => {
+    const targetId = heroSlideToProductId[slideKey] || "creatine-5000";
     for (const row of productRows) {
       const found = row.items.find((item) => item.id === targetId);
       if (found) {
         setSelectedHeroProduct(found);
         return;
       }
+    }
+  };
+
+  const scrollToMobileSlide = (idx) => {
+    const container = mobileSwiperRef.current;
+    if (!container) return;
+    const target = Math.max(0, Math.min(slides.length - 1, idx));
+    const slideEl = container.children[target];
+    if (slideEl) {
+      slideEl.scrollIntoView({
+        behavior: "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+    }
+    setActiveIndex(target);
+    activeIndexRef.current = target;
+    if (onIndexChange) onIndexChange(target);
+    if (onProductChange) onProductChange(productsData[slides[target]].image);
+  };
+
+  const handleMobileSwiperScroll = () => {
+    const container = mobileSwiperRef.current;
+    if (!container) return;
+    const containerRect = container.getBoundingClientRect();
+    const containerCenter = containerRect.left + containerRect.width / 2;
+
+    let closestIdx = 0;
+    let minDistance = Infinity;
+    Array.from(container.children).forEach((child, idx) => {
+      const rect = child.getBoundingClientRect();
+      const childCenter = rect.left + rect.width / 2;
+      const distance = Math.abs(childCenter - containerCenter);
+      if (distance < minDistance) {
+        minDistance = distance;
+        closestIdx = idx;
+      }
+    });
+
+    if (closestIdx !== activeIndexRef.current) {
+      activeIndexRef.current = closestIdx;
+      setActiveIndex(closestIdx);
+      if (onIndexChange) onIndexChange(closestIdx);
+      if (onProductChange) onProductChange(productsData[slides[closestIdx]].image);
     }
   };
 
@@ -299,6 +344,7 @@ export default function Hero({
     };
 
     const handleWheel = (e) => {
+      if (window.innerWidth < 640) return; // Mobile uses horizontal swiper instead of vertical scroll hijack
       if (isMenuOpen || isDiscoverOpen || selectedHeroProduct || infoModal || isExitingToProductsRef.current) return;
       if (Date.now() - mountTimeRef.current < 600) return; // Swallow initial inertial events after view transition
       if (Math.abs(e.deltaY) < 25) return;
@@ -317,10 +363,12 @@ export default function Hero({
     };
 
     const handleTouchStart = (e) => {
+      if (window.innerWidth < 640) return;
       touchStartY = e.touches[0].clientY;
     };
 
     const handleTouchEnd = (e) => {
+      if (window.innerWidth < 640) return;
       if (isMenuOpen || isDiscoverOpen || selectedHeroProduct || infoModal || isExitingToProductsRef.current) return;
       if (Date.now() - mountTimeRef.current < 600) return;
 
@@ -396,8 +444,86 @@ export default function Hero({
         onOpenProfile={onOpenProfile}
       />
 
-      {/* Main Content Area (Row 2: 1fr) */}
-      <div className="flex items-end pb-2 sm:items-center my-auto text-right">
+      {/* Mobile Minimalist Horizontal Product Swiper */}
+      <div className="flex flex-1 flex-col justify-center pb-2 pt-2 sm:hidden overflow-hidden">
+        <div
+          ref={mobileSwiperRef}
+          onScroll={handleMobileSwiperScroll}
+          className="flex flex-1 snap-x snap-mandatory items-center gap-4 overflow-x-auto px-5 scroll-smooth touch-pan-x"
+        >
+          {slides.map((slideKey, idx) => {
+            const prod = productsData[slideKey];
+            const isCurrent = idx === activeIndex;
+            return (
+              <article
+                key={slideKey}
+                className={`flex h-full max-h-[620px] w-[calc(100vw-40px)] shrink-0 snap-center flex-col justify-center gap-5 transition-all duration-300 ${
+                  isCurrent ? "opacity-100 scale-100" : "opacity-45 scale-[0.94]"
+                }`}
+              >
+                {/* Frameless editorial product stage */}
+                <div className="relative mx-auto aspect-[4/3.6] w-full overflow-hidden rounded-[28px] bg-[#141B22] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.75)]">
+                  <img
+                    src={prod.image}
+                    alt={`${prod.name} ${prod.number}`}
+                    className="h-full w-full object-cover object-center"
+                  />
+                  {/* Soft atmospheric vignette into dark slate */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161D25] via-[#161D25]/10 to-transparent"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,rgba(242,90,43,0.18),transparent_60%)]"
+                  />
+                </div>
+
+                {/* Clean editorial copy — zero heavy boxes */}
+                <div className="px-1 text-right space-y-3">
+                  <span className="block text-[11px] font-bold tracking-wide text-[#F25A2B]">
+                    {prod.feature1Title}
+                  </span>
+
+                  <h2 className="text-[36px] font-black leading-[1.06] tracking-tight text-[#F6EBD3]">
+                    {prod.name}{" "}
+                    <span className="font-extralight text-[#E8DCC2]/90">
+                      {prod.number}
+                    </span>
+                  </h2>
+
+                  <p className="text-[12.5px] leading-[1.75] text-[#9BA3AB] line-clamp-2">
+                    {prod.feature1Desc}
+                  </p>
+
+                  <div className="flex items-center gap-2.5 pt-0.5 text-[11px] font-medium text-[#E8DCC2]/80">
+                    <span>{prod.servings}</span>
+                    <span className="h-1 w-1 rounded-full bg-[#F25A2B]" />
+                    <span>{prod.netWeight}</span>
+                    <span className="h-1 w-1 rounded-full bg-[#F25A2B]" />
+                    <span className="text-[#8C949C]">اصالت تضمینی</span>
+                  </div>
+                </div>
+
+                {/* Single clean primary CTA */}
+                <div className="px-1 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenHeroProductPage(slideKey)}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#F25A2B] py-3.5 text-[13px] font-bold text-white shadow-[0_12px_28px_-10px_rgba(242,90,43,0.65)] active:scale-[0.98] transition cursor-pointer"
+                  >
+                    <span>مشاهده مشخصات</span>
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Desktop Main Content Area (Row 2: 1fr) */}
+      <div className="hidden sm:flex sm:items-center my-auto text-right">
         {/* Product Headline & CTA with silky smooth GSAP motion */}
         <div className="space-y-6 max-w-xl">
           <div>
@@ -409,7 +535,7 @@ export default function Hero({
 
           <div ref={ctaRef} className="flex items-center gap-4">
             <button
-              onClick={handleOpenHeroProductPage}
+              onClick={() => handleOpenHeroProductPage()}
               className="inline-flex items-center gap-2 rounded-lg bg-[#F25A2B] px-8 py-3 text-[12px] font-bold text-white hover:bg-[#ff6938] hover:shadow-lg hover:shadow-[#F25A2B]/30 active:scale-95 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F6EBD3] cursor-pointer"
             >
               <span>مشاهده مشخصات</span>
@@ -418,7 +544,7 @@ export default function Hero({
 
             <button
               onClick={handleTransitionToProducts}
-              className="hidden sm:inline-flex items-center gap-2 text-[12px] font-semibold text-[#8C949C] hover:text-[#F6EBD3] transition-colors cursor-pointer py-3"
+              className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#8C949C] hover:text-[#F6EBD3] transition-colors cursor-pointer py-3"
             >
               <span>مشاهده کاتالوگ</span>
               <span>↓</span>
@@ -427,9 +553,9 @@ export default function Hero({
         </div>
       </div>
 
-      {/* Details / Footer Section (Row 3: auto) - Mirrored for RTL */}
-      <footer className="grid gap-5 sm:mr-[14vw] sm:ml-0 sm:max-w-[560px] sm:grid-cols-2 sm:gap-12 mt-6 text-right">
-        <div ref={feature1Ref} className="border-r-2 border-[#2B343D] pr-3 sm:border-0 sm:pr-0">
+      {/* Desktop Details / Footer Section (Row 3: auto) - Mirrored for RTL */}
+      <footer className="hidden sm:grid sm:mr-[14vw] sm:ml-0 sm:max-w-[560px] sm:grid-cols-2 sm:gap-12 mt-6 text-right">
+        <div ref={feature1Ref}>
           <h3 className="mb-1 text-xs font-black tracking-wide text-[#F6EBD3]">
             {currentProduct.feature1Title}
           </h3>
@@ -437,7 +563,7 @@ export default function Hero({
             {currentProduct.feature1Desc}
           </p>
         </div>
-        <div ref={feature2Ref} className="border-r-2 border-[#2B343D] pr-3 sm:border-0 sm:pr-0">
+        <div ref={feature2Ref}>
           <h3 className="mb-1 text-xs font-black tracking-wide text-[#F6EBD3]">
             {currentProduct.feature2Title}
           </h3>
