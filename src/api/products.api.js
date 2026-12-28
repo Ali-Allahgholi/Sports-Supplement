@@ -155,14 +155,29 @@ export async function deleteCategory(id) {
 }
 
 // --- Products ---
+const decorateProduct = (p) =>
+  p
+    ? {
+        ...p,
+        price: p.price || formatToman(p.priceNum),
+        image: resolveAssetUrl(p.image),
+      }
+    : p;
+
 export async function getProducts() {
-  if (!USE_MOCK) return apiRequest("/products");
+  if (!USE_MOCK) {
+    const list = await apiRequest("/products");
+    return Array.isArray(list) ? list.map(decorateProduct) : [];
+  }
   await mockDelay(140);
   return loadMockStore(PRODUCTS_KEY, seedProducts);
 }
 
 export async function getProductById(id) {
-  if (!USE_MOCK) return apiRequest(`/products/${id}`);
+  if (!USE_MOCK) {
+    const p = await apiRequest(`/products/${id}`);
+    return decorateProduct(p);
+  }
   await mockDelay(100);
   const products = loadMockStore(PRODUCTS_KEY, seedProducts);
   return products.find((p) => p.id === id) || null;
@@ -170,10 +185,11 @@ export async function getProductById(id) {
 
 export async function createProduct(payload) {
   if (!USE_MOCK) {
-    return apiRequest("/admin/products", {
+    const created = await apiRequest("/admin/products", {
       method: "POST",
       body: JSON.stringify(payload),
     });
+    return decorateProduct(created);
   }
   await mockDelay(180);
   const products = loadMockStore(PRODUCTS_KEY, seedProducts);
@@ -193,10 +209,11 @@ export async function createProduct(payload) {
 
 export async function updateProduct(id, payload) {
   if (!USE_MOCK) {
-    return apiRequest(`/admin/products/${id}`, {
+    const updated = await apiRequest(`/admin/products/${id}`, {
       method: "PUT",
       body: JSON.stringify(payload),
     });
+    return decorateProduct(updated);
   }
   await mockDelay(180);
   const products = loadMockStore(PRODUCTS_KEY, seedProducts);

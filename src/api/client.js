@@ -4,6 +4,8 @@
 export const API_BASE_URL =
   import.meta.env.VITE_API_URL || "http://localhost:8080/api/v1";
 
+export const API_ORIGIN = API_BASE_URL.replace(/\/api\/v\d+\/?$/, "");
+
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
 
 const TOKEN_KEY = "asn_auth_token";
@@ -51,6 +53,7 @@ export const saveMockStore = (key, value) => {
 
 export const resolveAssetUrl = (path) => {
   if (!path) return "/whey-card.jpg";
+  if (/^\/uploads\//.test(path)) return `${API_ORIGIN}${path}`;
   if (/^(https?:|data:|blob:|\/)/.test(path)) return path;
   return `/${path.replace(/^\.\//, "")}`;
 };
@@ -71,13 +74,15 @@ export const formatTodayFa = () => {
 
 export async function apiRequest(endpoint, options = {}) {
   const token = getToken();
+  const isFormData = options.body instanceof FormData;
   const headers = {
-    "Content-Type": "application/json",
+    ...(isFormData ? {} : { "Content-Type": "application/json" }),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...(options.headers || {}),
   };
 
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    credentials: "include",
     ...options,
     headers,
   });
@@ -95,4 +100,24 @@ export async function apiRequest(endpoint, options = {}) {
 
   if (response.status === 204) return null;
   return response.json();
+}
+
+export async function uploadImage(file) {
+  if (USE_MOCK) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve({ url: String(reader.result || "") });
+      reader.readAsDataURL(file);
+    });
+  }
+  const formData = new FormData();
+  formData.append("file", file);
+  const data = await apiRequest("/admin/upload", {
+    method: "POST",
+    body: formData,
+  });
+  return {
+    ...data,
+    url: resolveAssetUrl(data?.url),
+  };
 }
