@@ -81,7 +81,7 @@ export default function AdminLayout() {
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
         />
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 p-4 pt-20 sm:p-6 sm:pt-[88px] lg:p-8 lg:pt-24">
           <div className="mx-auto w-full max-w-[1320px]">
             <Outlet />
           </div>

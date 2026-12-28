@@ -9,7 +9,7 @@ export default function AdminTopbar({
   onOpenMobileMenu,
 }) {
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-[#2B343D] bg-[#161D25]/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+    <header className="fixed top-0 left-0 right-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#2B343D] bg-[#161D25]/92 px-4 backdrop-blur-md sm:px-6 lg:right-64 lg:px-8">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
