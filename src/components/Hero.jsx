@@ -83,7 +83,82 @@ export default function Hero({
   const [isDiscoverOpen, setIsDiscoverOpen] = useState(false);
   const [selectedHeroProduct, setSelectedHeroProduct] = useState(null);
   const [infoModal, setInfoModal] = useState(null); // 'science' | 'quality' | 'athletes' | null
+  const [mobileTrackIndex, setMobileTrackIndex] = useState(0);
+  const [mobileNoTransition, setMobileNoTransition] = useState(false);
+  const [isMobilePaused, setIsMobilePaused] = useState(false);
   const mobileSwiperRef = useRef(null);
+  const mobileResumeTimerRef = useRef(null);
+  const mobileLoopResetTimerRef = useRef(null);
+  const mobileTouchStartXRef = useRef(0);
+  const mobileTouchStartYRef = useRef(0);
+  const mobileSlides = [...slides, slides[0]]; // clone first slide at end for seamless forward-only loop
+
+  const pauseMobileAutoScroll = () => {
+    setIsMobilePaused(true);
+    if (mobileResumeTimerRef.current) {
+      clearTimeout(mobileResumeTimerRef.current);
+    }
+    mobileResumeTimerRef.current = setTimeout(() => {
+      setIsMobilePaused(false);
+    }, 6000);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (mobileResumeTimerRef.current) {
+        clearTimeout(mobileResumeTimerRef.current);
+      }
+      if (mobileLoopResetTimerRef.current) {
+        clearTimeout(mobileLoopResetTimerRef.current);
+      }
+    };
+  }, []);
+
+  const advanceMobileSlide = (nextIdx) => {
+    if (nextIdx >= slides.length) {
+      // Animate forward into clone of slide 01, then silently reset to real index 0
+      setMobileNoTransition(false);
+      setMobileTrackIndex(slides.length);
+      if (mobileLoopResetTimerRef.current) {
+        clearTimeout(mobileLoopResetTimerRef.current);
+      }
+      mobileLoopResetTimerRef.current = setTimeout(() => {
+        setMobileNoTransition(true);
+        setMobileTrackIndex(0);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            setMobileNoTransition(false);
+          });
+        });
+      }, 620);
+      return;
+    }
+    setMobileNoTransition(false);
+    setMobileTrackIndex(Math.max(0, nextIdx));
+  };
+
+  // Auto-advance mobile hero carousel every 4 seconds (pure CSS transform — zero page scroll!)
+  useEffect(() => {
+    if (
+      isMobilePaused ||
+      isMenuOpen ||
+      isDiscoverOpen ||
+      selectedHeroProduct ||
+      infoModal
+    ) {
+      return;
+    }
+
+    const interval = setInterval(() => {
+      if (window.innerWidth >= 640) return;
+      const container = mobileSwiperRef.current;
+      // Do not even animate when user has scrolled down into products
+      if (!container || container.getBoundingClientRect().bottom <= 60) return;
+      advanceMobileSlide(mobileTrackIndex + 1);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [mobileTrackIndex, isMobilePaused, isMenuOpen, isDiscoverOpen, selectedHeroProduct, infoModal]);
 
   const handleOpenHeroProductPage = (slideKey = slides[activeIndex]) => {
     const targetId = heroSlideToProductId[slideKey] || "creatine-5000";
@@ -96,47 +171,23 @@ export default function Hero({
     }
   };
 
-  const scrollToMobileSlide = (idx) => {
-    const container = mobileSwiperRef.current;
-    if (!container) return;
-    const target = Math.max(0, Math.min(slides.length - 1, idx));
-    const slideEl = container.children[target];
-    if (slideEl) {
-      slideEl.scrollIntoView({
-        behavior: "smooth",
-        inline: "center",
-        block: "nearest",
-      });
-    }
-    setActiveIndex(target);
-    activeIndexRef.current = target;
-    if (onIndexChange) onIndexChange(target);
-    if (onProductChange) onProductChange(productsData[slides[target]].image);
+  const handleMobileCarouselTouchStart = (e) => {
+    mobileTouchStartXRef.current = e.touches[0].clientX;
+    mobileTouchStartYRef.current = e.touches[0].clientY;
+    pauseMobileAutoScroll();
   };
 
-  const handleMobileSwiperScroll = () => {
-    const container = mobileSwiperRef.current;
-    if (!container) return;
-    const containerRect = container.getBoundingClientRect();
-    const containerCenter = containerRect.left + containerRect.width / 2;
-
-    let closestIdx = 0;
-    let minDistance = Infinity;
-    Array.from(container.children).forEach((child, idx) => {
-      const rect = child.getBoundingClientRect();
-      const childCenter = rect.left + rect.width / 2;
-      const distance = Math.abs(childCenter - containerCenter);
-      if (distance < minDistance) {
-        minDistance = distance;
-        closestIdx = idx;
+  const handleMobileCarouselTouchEnd = (e) => {
+    const diffX = e.changedTouches[0].clientX - mobileTouchStartXRef.current;
+    const diffY = e.changedTouches[0].clientY - mobileTouchStartYRef.current;
+    // Only handle deliberate horizontal swipes
+    if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY) * 1.2) {
+      // In RTL: swiping right-to-left (diffX < 0) moves to previous or next depending on visual direction
+      if (diffX > 0) {
+        advanceMobileSlide(mobileTrackIndex + 1);
+      } else if (mobileTrackIndex > 0) {
+        advanceMobileSlide(mobileTrackIndex - 1);
       }
-    });
-
-    if (closestIdx !== activeIndexRef.current) {
-      activeIndexRef.current = closestIdx;
-      setActiveIndex(closestIdx);
-      if (onIndexChange) onIndexChange(closestIdx);
-      if (onProductChange) onProductChange(productsData[slides[closestIdx]].image);
     }
   };
 
@@ -254,6 +305,7 @@ export default function Hero({
   // Wheel, Touch, and Key navigation with strict momentum/inertia protection
   useEffect(() => {
     let touchStartY = 0;
+    let touchStartX = 0;
 
     const changeSlide = (dir) => {
       if (isExitingToProductsRef.current || isAnimatingRef.current) return;
@@ -344,7 +396,7 @@ export default function Hero({
     };
 
     const handleWheel = (e) => {
-      if (window.innerWidth < 640) return; // Mobile uses horizontal swiper instead of vertical scroll hijack
+      if (window.innerWidth < 640) return; // Mobile uses normal page scroll into attached ProductsSection
       if (isMenuOpen || isDiscoverOpen || selectedHeroProduct || infoModal || isExitingToProductsRef.current) return;
       if (Date.now() - mountTimeRef.current < 600) return; // Swallow initial inertial events after view transition
       if (Math.abs(e.deltaY) < 25) return;
@@ -365,6 +417,7 @@ export default function Hero({
     const handleTouchStart = (e) => {
       if (window.innerWidth < 640) return;
       touchStartY = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
     };
 
     const handleTouchEnd = (e) => {
@@ -372,17 +425,19 @@ export default function Hero({
       if (isMenuOpen || isDiscoverOpen || selectedHeroProduct || infoModal || isExitingToProductsRef.current) return;
       if (Date.now() - mountTimeRef.current < 600) return;
 
+      const touchEndY = e.changedTouches[0].clientY;
+      const touchEndX = e.changedTouches[0].clientX;
+      const diffY = touchStartY - touchEndY;
+      const diffX = touchStartX - touchEndX;
+
       const now = Date.now();
       if (isAnimatingRef.current || now - lastWheelTimeRef.current < 850) {
         return;
       }
 
-      const touchEndY = e.changedTouches[0].clientY;
-      const diff = touchStartY - touchEndY;
-
-      if (Math.abs(diff) > 40) {
+      if (Math.abs(diffY) > 40 && Math.abs(diffY) > Math.abs(diffX)) {
         lastWheelTimeRef.current = now;
-        if (diff > 0) {
+        if (diffY > 0) {
           changeSlide("down");
         } else {
           changeSlide("up");
@@ -422,7 +477,7 @@ export default function Hero({
 
   return (
     <section
-      className={`relative z-10 grid grid-rows-[auto_1fr_auto] px-4 pb-8 pt-5 text-[#F6EBD3] sm:px-11 sm:pb-10 h-screen max-h-screen select-none flex-1 overflow-hidden transition-all duration-450 ease-out ${isExitingToProducts
+      className={`relative z-10 grid grid-rows-[auto_1fr_auto] px-4 pb-6 pt-5 text-[#F6EBD3] sm:px-11 sm:pb-10 min-h-screen sm:h-screen sm:max-h-screen select-none flex-1 overflow-x-hidden sm:overflow-hidden transition-all duration-450 ease-out ${isExitingToProducts
         ? "-translate-y-14 opacity-0 blur-[2px] pointer-events-none"
         : isEnteringFromProducts
           ? "animate-in fade-in slide-in-from-top-12 duration-600 ease-out"
@@ -444,81 +499,131 @@ export default function Hero({
         onOpenProfile={onOpenProfile}
       />
 
-      {/* Mobile Minimalist Horizontal Product Swiper */}
-      <div className="flex flex-1 flex-col justify-center pb-2 pt-2 sm:hidden overflow-hidden">
+      {/* Mobile Hero: Bold ASN Brand Intro + Seamless Auto-scrolling Product Swiper */}
+      <div className="flex flex-1 flex-col justify-center gap-5 pb-2 pt-3 sm:hidden overflow-hidden">
+        {/* Bold, eye-catching ASN hero statement */}
+        <div className="relative px-5 text-right shrink-0">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-8 right-2 h-32 w-48 rounded-full bg-[#F25A2B]/[0.14] blur-3xl"
+          />
+          <div className="relative space-y-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F25A2B]/35 bg-[#F25A2B]/10 px-3 py-1 text-[10px] font-bold tracking-wide text-[#F25A2B]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F25A2B]" />
+              فروشگاه تخصصی مکمل ورزشی ASN
+            </span>
+
+            <h1 className="text-[31px] font-black leading-[1.16] tracking-tight text-[#F6EBD3]">
+              مکمل اورجینال،{" "}
+              <span className="text-[#F25A2B]">نتیجه واقعی.</span>
+            </h1>
+
+            <p className="text-[12px] leading-[1.65] text-[#9BA3AB]">
+              عرضه مستقیم بهترین مکمل‌های ورزشی با ضمانت اصالت کالا و ارسال سریع به سراسر کشور.
+            </p>
+
+            {/* Minimal inline trust strip */}
+            <div className="flex items-center gap-4 pt-1.5 text-[10.5px]">
+              <div className="flex items-baseline gap-1">
+                <span className="font-black text-[#F6EBD3] text-[12px]">۱۰۰٪</span>
+                <span className="text-[#8C949C]">اصالت کالا</span>
+              </div>
+              <span className="h-3 w-px bg-[#2B343D]" />
+              <div className="flex items-baseline gap-1">
+                <span className="font-black text-[#F6EBD3] text-[12px]">ارسال</span>
+                <span className="text-[#8C949C]">سریع سراسری</span>
+              </div>
+              <span className="h-3 w-px bg-[#2B343D]" />
+              <div className="flex items-baseline gap-1">
+                <span className="font-black text-[#F6EBD3] text-[12px]">مشاوره</span>
+                <span className="text-[#8C949C]"> رایگان</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div
           ref={mobileSwiperRef}
-          onScroll={handleMobileSwiperScroll}
-          className="flex flex-1 snap-x snap-mandatory items-center gap-4 overflow-x-auto px-5 scroll-smooth touch-pan-x"
+          onTouchStart={handleMobileCarouselTouchStart}
+          onTouchEnd={handleMobileCarouselTouchEnd}
+          className="w-full overflow-hidden touch-pan-y"
         >
-          {slides.map((slideKey, idx) => {
-            const prod = productsData[slideKey];
-            const isCurrent = idx === activeIndex;
-            return (
-              <article
-                key={slideKey}
-                className={`flex h-full max-h-[620px] w-[calc(100vw-40px)] shrink-0 snap-center flex-col justify-center gap-5 transition-all duration-300 ${
-                  isCurrent ? "opacity-100 scale-100" : "opacity-45 scale-[0.94]"
-                }`}
-              >
-                {/* Frameless editorial product stage */}
-                <div className="relative mx-auto aspect-[4/3.6] w-full overflow-hidden rounded-[28px] bg-[#141B22] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.75)]">
-                  <img
-                    src={prod.image}
-                    alt={`${prod.name} ${prod.number}`}
-                    className="h-full w-full object-cover object-center"
-                  />
-                  {/* Soft atmospheric vignette into dark slate */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161D25] via-[#161D25]/10 to-transparent"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,rgba(242,90,43,0.18),transparent_60%)]"
-                  />
-                </div>
-
-                {/* Clean editorial copy — zero heavy boxes */}
-                <div className="px-1 text-right space-y-3">
-                  <span className="block text-[11px] font-bold tracking-wide text-[#F25A2B]">
-                    {prod.feature1Title}
-                  </span>
-
-                  <h2 className="text-[36px] font-black leading-[1.06] tracking-tight text-[#F6EBD3]">
-                    {prod.name}{" "}
-                    <span className="font-extralight text-[#E8DCC2]/90">
-                      {prod.number}
-                    </span>
-                  </h2>
-
-                  <p className="text-[12.5px] leading-[1.75] text-[#9BA3AB] line-clamp-2">
-                    {prod.feature1Desc}
-                  </p>
-
-                  <div className="flex items-center gap-2.5 pt-0.5 text-[11px] font-medium text-[#E8DCC2]/80">
-                    <span>{prod.servings}</span>
-                    <span className="h-1 w-1 rounded-full bg-[#F25A2B]" />
-                    <span>{prod.netWeight}</span>
-                    <span className="h-1 w-1 rounded-full bg-[#F25A2B]" />
-                    <span className="text-[#8C949C]">اصالت تضمینی</span>
+          <div
+            className={`flex will-change-transform ${
+              mobileNoTransition
+                ? "transition-none"
+                : "transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            }`}
+            style={{
+              transform: `translate3d(${mobileTrackIndex * 100}%, 0, 0)`,
+            }}
+          >
+            {mobileSlides.map((slideKey, idx) => {
+              const prod = productsData[slideKey];
+              return (
+                <article
+                  key={`${slideKey}-${idx}`}
+                  className="flex w-full shrink-0 flex-col justify-center gap-3.5 px-1"
+                >
+                  {/* Frameless editorial product stage */}
+                  <div className="relative mx-auto aspect-[4/2.75] w-full overflow-hidden rounded-[26px] bg-[#141B22] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.75)]">
+                    <img
+                      src={prod.image}
+                      alt={`${prod.name} ${prod.number}`}
+                      className="h-full w-full object-cover object-center"
+                    />
+                    {/* Soft atmospheric vignette into dark slate */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161D25] via-[#161D25]/10 to-transparent"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,rgba(242,90,43,0.18),transparent_60%)]"
+                    />
                   </div>
-                </div>
 
-                {/* Single clean primary CTA */}
-                <div className="px-1 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => handleOpenHeroProductPage(slideKey)}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#F25A2B] py-3.5 text-[13px] font-bold text-white shadow-[0_12px_28px_-10px_rgba(242,90,43,0.65)] active:scale-[0.98] transition cursor-pointer"
-                  >
-                    <span>مشاهده مشخصات</span>
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                </div>
-              </article>
-            );
-          })}
+                  {/* Clean editorial copy — zero heavy boxes */}
+                  <div className="px-1 text-right space-y-3">
+                    <span className="block text-[11px] font-bold tracking-wide text-[#F25A2B]">
+                      {prod.feature1Title}
+                    </span>
+
+                    <h2 className="text-[36px] font-black leading-[1.06] tracking-tight text-[#F6EBD3]">
+                      {prod.name}{" "}
+                      <span className="font-extralight text-[#E8DCC2]/90">
+                        {prod.number}
+                      </span>
+                    </h2>
+
+                    <p className="text-[12.5px] leading-[1.75] text-[#9BA3AB] line-clamp-2">
+                      {prod.feature1Desc}
+                    </p>
+
+                    <div className="flex items-center gap-2.5 pt-0.5 text-[11px] font-medium text-[#E8DCC2]/80">
+                      <span>{prod.servings}</span>
+                      <span className="h-1 w-1 rounded-full bg-[#F25A2B]" />
+                      <span>{prod.netWeight}</span>
+                      <span className="h-1 w-1 rounded-full bg-[#F25A2B]" />
+                      <span className="text-[#8C949C]">اصالت تضمینی</span>
+                    </div>
+                  </div>
+
+                  {/* Single clean primary CTA */}
+                  <div className="px-1 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenHeroProductPage(slideKey)}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#F25A2B] py-3.5 text-[13px] font-bold text-white shadow-[0_12px_28px_-10px_rgba(242,90,43,0.65)] active:scale-[0.98] transition cursor-pointer"
+                    >
+                      <span>مشاهده مشخصات</span>
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
 
