@@ -74,6 +74,12 @@ function StorefrontView() {
   };
 
   const handleNavigateToProducts = (slideIndex = 3) => {
+    if (window.innerWidth < 640 && currentView === "hero") {
+      document
+        .getElementById("mobile-products-section")
+        ?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
     setHeroIndex(slideIndex);
     setCurrentView("products");
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -194,23 +200,38 @@ function StorefrontView() {
       <div
         className={`relative w-full ${
           currentView === "hero"
-            ? "h-screen max-h-screen overflow-hidden"
+            ? "min-h-screen sm:h-screen sm:max-h-screen sm:overflow-hidden"
             : "min-h-screen"
         }`}
       >
         {currentView === "hero" ? (
-          <Hero
-            initialIndex={heroIndex}
-            onIndexChange={setHeroIndex}
-            onProductChange={setProductImage}
-            onNavigateToProducts={handleNavigateToProducts}
-            onOpenCart={() => setIsCartOpen(true)}
-            cartCount={cartCount}
-            onOpenAbout={handleOpenAbout}
-            onAddToCart={handleAddToCart}
-            user={user}
-            onOpenProfile={handleOpenProfile}
-          />
+          <>
+            <Hero
+              initialIndex={heroIndex}
+              onIndexChange={setHeroIndex}
+              onProductChange={setProductImage}
+              onNavigateToProducts={handleNavigateToProducts}
+              onOpenCart={() => setIsCartOpen(true)}
+              cartCount={cartCount}
+              onOpenAbout={handleOpenAbout}
+              onAddToCart={handleAddToCart}
+              user={user}
+              onOpenProfile={handleOpenProfile}
+            />
+            {/* Attached below Hero on mobile for seamless natural scroll */}
+            <div id="mobile-products-section" className="sm:hidden border-t border-[#2B343D]/70">
+              <ProductsSection
+                embedded
+                onBackToHero={handleBackToHero}
+                onOpenCart={() => setIsCartOpen(true)}
+                cartCount={cartCount}
+                onOpenAbout={handleOpenAbout}
+                onAddToCart={handleAddToCart}
+                user={user}
+                onOpenProfile={handleOpenProfile}
+              />
+            </div>
+          </>
         ) : (
           <ProductsSection
             onBackToHero={handleBackToHero}

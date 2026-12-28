@@ -17,13 +17,14 @@ export default function ProductsSection({
   onAddToCart,
   user = null,
   onOpenProfile,
+  embedded = false,
 }) {
   const [catalogRows, setCatalogRows] = useState(productRows);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [activeCategoryModal, setActiveCategoryModal] = useState(null);
   const [infoModal, setInfoModal] = useState(null); // 'science' | 'quality' | 'athletes' | null
   const [isExiting, setIsExiting] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
+  const [isMounted, setIsMounted] = useState(embedded);
 
   // Sync storefront catalog with admin API / mock store
   useEffect(() => {
@@ -87,6 +88,7 @@ export default function ProductsSection({
       window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
 
     const handleWheel = (e) => {
+      if (embedded) return;
       if (selectedProduct || activeCategoryModal || infoModal || isExitingRef.current) return;
       if (Date.now() - mountTimeRef.current < 600) return; // Ignore initial inertial momentum from Hero
       if (getScrollTop() <= 10 && e.deltaY < -30) {
@@ -98,11 +100,13 @@ export default function ProductsSection({
     };
 
     const handleTouchStart = (e) => {
+      if (embedded) return;
       touchStartY = e.touches[0].clientY;
       touchStartScrollY = getScrollTop();
     };
 
     const handleTouchMove = (e) => {
+      if (embedded) return;
       if (selectedProduct || activeCategoryModal || infoModal || isExitingRef.current) return;
       if (Date.now() - mountTimeRef.current < 600) return;
       const currentY = e.touches[0].clientY;
@@ -116,6 +120,7 @@ export default function ProductsSection({
     };
 
     const handleTouchEnd = (e) => {
+      if (embedded) return;
       if (selectedProduct || activeCategoryModal || infoModal || isExitingRef.current) return;
       if (Date.now() - mountTimeRef.current < 600) return;
       const touchEndY = e.changedTouches[0].clientY;
@@ -151,26 +156,28 @@ export default function ProductsSection({
       style={{ fontFamily: "Vazirmatn, Jost, system-ui, sans-serif" }}
       dir="rtl"
     >
-      {/* Top Bar Navigation */}
-      <div className="pb-4 sm:pb-6 border-b border-[#2B343D]/80">
-        <SiteHeader
-          activePage="products"
-          onBrandClick={handleExitBackToHero}
-          onGoHome={handleExitBackToHero}
-          onGoProducts={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          onOpenAbout={() => (onOpenAbout ? onOpenAbout("about") : setInfoModal("science"))}
-          onOpenCart={onOpenCart}
-          cartCount={cartCount}
-          user={user}
-          onOpenProfile={onOpenProfile}
-          rightSlot={
-            <div className="hidden sm:flex items-center gap-2 text-xs text-[#8C949C]">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>۵ لاین تخصصی • ۲۵ فرمولاسیون بالینی</span>
-            </div>
-          }
-        />
-      </div>
+      {/* Top Bar Navigation (hidden when embedded below mobile Hero) */}
+      {!embedded && (
+        <div className="pb-4 sm:pb-6 border-b border-[#2B343D]/80">
+          <SiteHeader
+            activePage="products"
+            onBrandClick={handleExitBackToHero}
+            onGoHome={handleExitBackToHero}
+            onGoProducts={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onOpenAbout={() => (onOpenAbout ? onOpenAbout("about") : setInfoModal("science"))}
+            onOpenCart={onOpenCart}
+            cartCount={cartCount}
+            user={user}
+            onOpenProfile={onOpenProfile}
+            rightSlot={
+              <div className="hidden sm:flex items-center gap-2 text-xs text-[#8C949C]">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span>۵ لاین تخصصی • ۲۵ فرمولاسیون بالینی</span>
+              </div>
+            }
+          />
+        </div>
+      )}
 
       {/* Main Catalog Header */}
       <div className="py-6 sm:py-8 max-w-[1020px] mx-auto w-full text-right">

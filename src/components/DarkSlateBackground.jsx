@@ -40,7 +40,7 @@ export default function DarkSlateBackground({
     <div
       className={`relative w-full bg-[#161D25] bg-gradient-to-br from-[#161D25] via-[#1A222B] to-[#1E262F] text-[#F6EBD3] selection:bg-[#F25A2B] selection:text-white ${
         isHero
-          ? "h-screen max-h-screen overflow-hidden"
+          ? "min-h-screen overflow-x-hidden sm:h-screen sm:max-h-screen sm:overflow-hidden"
           : "min-h-screen overflow-x-hidden"
       } ${className}`}
       style={{ fontFamily: "Vazirmatn, Jost, system-ui, sans-serif" }}
@@ -77,7 +77,11 @@ export default function DarkSlateBackground({
 
       {/* global application content container */}
       <div
-        className={`relative z-10 w-full flex flex-col ${isHero ? "h-screen max-h-screen overflow-hidden" : "min-h-screen"}`}
+        className={`relative z-10 w-full flex flex-col ${
+          isHero
+            ? "min-h-screen sm:h-screen sm:max-h-screen sm:overflow-hidden"
+            : "min-h-screen"
+        }`}
       >
         {children}
       </div>
