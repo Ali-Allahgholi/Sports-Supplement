@@ -33,6 +33,7 @@
 - **Tailwind CSS 3.4**
 - **GSAP** & **Framer Motion**
 - **Lucide React**
+- **Go 1.24+** + **PostgreSQL 16** (`pgx/v5`, `jwt/v5`, `bcrypt`)
 
 ---
 
@@ -48,22 +49,47 @@
 | `/admin/users` | لیست کاربران و نقش‌ها | فقط ادمین |
 | `/admin/settings` | تنظیمات فروشگاه | فقط ادمین |
 
-### اطلاعات ورود دمو (حالت Mock)
+### اطلاعات ورود دمو (حالت Mock و ادمین پیش‌فرض Go)
 
 - **ایمیل یا موبایل:** `admin@asnmokamel.ir` (یا `09120000000`)
 - **رمز عبور:** `admin123`
 
-> داده‌های پنل ادمین فعلاً در `localStorage` ذخیره می‌شوند و لایه `src/api/` برای اتصال بعدی به بک‌اند **Go** آماده شده است.
+> فرانت‌اند به‌صورت پیش‌فرض روی حالت Mock (`localStorage`) اجرا می‌شود و برای اتصال به بک‌اند **Go** کافیست در فایل `.env` ریشه پروژه مقدار `VITE_USE_MOCK=false` را تنظیم کنید.
 
 ---
 
 ## اجرای محلی
+
+### ۱. فرانت‌اند
 
 ```bash
 git clone https://github.com/Ali-Allahgholi/Sports-Supplement.git
 cd Sports-Supplement
 npm install
 npm run dev
+```
+
+### ۲. دیتابیس PostgreSQL و بک‌اند Go
+
+```bash
+# راه‌اندازی PostgreSQL با Docker
+docker compose up -d
+
+# تنظیم متغیرهای محیطی بک‌اند
+cp backend/.env.example backend/.env
+
+# اجرای سرور Go (Migrationها و ادمین پیش‌فرض خودکار اجرا می‌شوند)
+cd backend
+go run ./cmd/api
+```
+
+بررسی سلامت سرور: `http://localhost:8080/health`
+
+برای اتصال فرانت‌اند به بک‌اند Go، در ریشه پروژه فایل `.env` بسازید:
+
+```env
+VITE_USE_MOCK=false
+VITE_API_URL=http://localhost:8080/api/v1
 ```
 
 ---
@@ -125,6 +151,22 @@ npm run dev
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── index.css
+├── backend/                             # سرویس بک‌اند با Go + PostgreSQL
+│   ├── cmd/api/main.go
+│   ├── internal/
+│   │   ├── config/
+│   │   ├── database/
+│   │   ├── middleware/                  # cors, auth (JWT/Cookie), admin
+│   │   ├── auth/
+│   │   ├── products/                    # CRUD محصولات و دسته‌بندی‌ها
+│   │   ├── orders/
+│   │   ├── users/                       # کاربران و تنظیمات فروشگاه
+│   │   └── upload/                      # آپلود تصاویر محصولات
+│   ├── migrations/                      # اسکریپت‌های SQL
+│   ├── uploads/
+│   ├── .env.example
+│   └── go.mod
+├── docker-compose.yml                   # اجرای سریع PostgreSQL
 ├── vite.config.js
 └── package.json
 ```
