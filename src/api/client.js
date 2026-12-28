@@ -52,10 +52,12 @@ export const saveMockStore = (key, value) => {
 };
 
 export const resolveAssetUrl = (path) => {
-  if (!path) return "/whey-card.jpg";
+  const base = import.meta.env.BASE_URL || "/";
+  if (!path) return `${base}whey-card.jpg`;
   if (/^\/uploads\//.test(path)) return `${API_ORIGIN}${path}`;
-  if (/^(https?:|data:|blob:|\/)/.test(path)) return path;
-  return `/${path.replace(/^\.\//, "")}`;
+  if (/^(https?:|data:|blob:)/.test(path)) return path;
+  const cleaned = String(path).replace(/^(\.\/|\/)/, "");
+  return `${base}${cleaned}`;
 };
 
 export const toEnglishDigits = (str) =>
