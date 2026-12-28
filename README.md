@@ -1,32 +1,33 @@
 <div align="center">
 
-# ASN Sports Supplement | فروشگاه مکمل‌های ورزشی
+# ASN Sports Supplement
 
 [![Live Demo](https://img.shields.io/badge/Demo-Live%20Preview-F25A2B?style=for-the-badge&logo=githubpages&logoColor=white)](https://ali-allahgholi.github.io/Sports-Supplement/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Go](https://img.shields.io/badge/Go-1.24+-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://go.dev/)
 
-وب‌اپلیکیشن فروشگاهی مدرن و راست‌چین (RTL) برای معرفی و فروش مکمل‌های ورزشی برند **ASN**.
+A modern RTL sports supplement storefront with an integrated Admin Panel and a Go + PostgreSQL backend.
 
-[مشاهده دموی آنلاین](https://ali-allahgholi.github.io/Sports-Supplement/)
+[View Live Demo](https://ali-allahgholi.github.io/Sports-Supplement/)
 
 </div>
 
 ---
 
-## ویژگی‌ها
+## Features
 
-- **هیرو تعاملی**: جابه‌جایی بین مکمل‌ها با اسکرول، انیمیشن شناور **GSAP** و تغییر تصویر محصول.
-- **اسلایدر و کاتالوگ محصولات**: دسته‌بندی‌های تخصصی با اسلایدر خودکار پیوسته، صفحه اختصاصی هر دسته و صفحه کامل معرفی هر محصول (ارزش غذایی، انتخاب وزن و قیمت تومانی).
-- **سبد خرید و تسویه حساب**: صفحه اختصاصی سبد خرید با محاسبه آنی و اعتبارسنجی تکمیل اطلاعات پروفایل پیش از ثبت سفارش.
-- **حالت مهمان و پنل کاربری**: ورود و ثبت‌نام سریع با شماره موبایل، افزودن خودکار محصول انتخابی مهمان پس از ورود و مدیریت پروفایل و سفارش‌ها.
-- **طراحی واکنش‌گرا**: هدر ثابت در موبایل با منوی کشویی و پشتیبانی کامل از اسکرول لمسی.
-- **پنل مدیریت (Admin Panel)**: پنل ادمین یکپارچه با پالت رنگی فروشگاه در مسیر `/admin` شامل داشبورد آمار، مدیریت محصولات (سایز، تصویر و جدول ارزش غذایی)، دسته‌بندی‌ها، سفارش‌ها، کاربران و تنظیمات فروشگاه.
+- **Interactive Hero**: Scroll-driven desktop showcase with **GSAP** floating product animations, plus a mobile hero featuring a store intro and a seamless forward-looping **CSS transform** carousel attached directly above the catalog.
+- **Product Catalog & Sliders**: Auto-scrolling category sliders, dedicated category pages, and detailed product pages (nutrition facts, size selection, and pricing).
+- **Cart & Checkout**: Slide-over shopping cart with live totals and profile validation prior to order placement.
+- **Guest Mode & User Panel**: Quick phone-based login/registration, automatic cart addition after guest login, profile management, and order history.
+- **Admin Panel (`/admin`)**: Full management dashboard matching the storefront palette — KPI overview, product CRUD (sizes, images, nutrition tables), categories, orders, users/roles, and store settings.
+- **Responsive Design**: Fixed mobile header with dropdown navigation and smooth touch gestures.
 
 ---
 
-## تکنولوژی‌ها
+## Tech Stack
 
 - **React 19** + **Vite 8**
 - **React Router DOM**
@@ -37,30 +38,30 @@
 
 ---
 
-## مسیرهای پنل ادمین
+## Admin Panel Routes
 
-| مسیر URL | صفحه | دسترسی |
+| URL Path | Page | Access |
 | --- | --- | --- |
-| `/admin/login` | ورود ادمین | عمومی |
-| `/admin` | داشبورد و آمار کلی | فقط ادمین |
-| `/admin/products` | لیست، افزودن و ویرایش محصولات | فقط ادمین |
-| `/admin/categories` | مدیریت دسته‌بندی‌ها | فقط ادمین |
-| `/admin/orders` | سفارش‌ها و تغییر وضعیت | فقط ادمین |
-| `/admin/users` | لیست کاربران و نقش‌ها | فقط ادمین |
-| `/admin/settings` | تنظیمات فروشگاه | فقط ادمین |
+| `/admin/login` | Admin Login | Public |
+| `/admin` | Dashboard & KPIs | Admin only |
+| `/admin/products` | List, add, and edit products | Admin only |
+| `/admin/categories` | Manage categories | Admin only |
+| `/admin/orders` | Manage orders and statuses | Admin only |
+| `/admin/users` | Manage users and roles | Admin only |
+| `/admin/settings` | Store settings | Admin only |
 
-### اطلاعات ورود دمو (حالت Mock و ادمین پیش‌فرض Go)
+### Default Admin Credentials (Mock Mode & Seeded Go Admin)
 
-- **ایمیل یا موبایل:** `admin@asnmokamel.ir` (یا `09120000000`)
-- **رمز عبور:** `admin123`
+- **Email / Phone:** `admin@asnmokamel.ir` (or `09120000000`)
+- **Password:** `admin123`
 
-> فرانت‌اند به‌صورت پیش‌فرض روی حالت Mock (`localStorage`) اجرا می‌شود و برای اتصال به بک‌اند **Go** کافیست در فایل `.env` ریشه پروژه مقدار `VITE_USE_MOCK=false` را تنظیم کنید.
+> Set `VITE_USE_MOCK=true` in `.env` to run the storefront and admin panel purely with local mock data (`localStorage`), or `VITE_USE_MOCK=false` to connect to the Go backend.
 
 ---
 
-## اجرای محلی
+## Local Setup
 
-### ۱. فرانت‌اند
+### 1. Frontend
 
 ```bash
 git clone https://github.com/Ali-Allahgholi/Sports-Supplement.git
@@ -69,23 +70,23 @@ npm install
 npm run dev
 ```
 
-### ۲. دیتابیس PostgreSQL و بک‌اند Go
+### 2. PostgreSQL & Go Backend
 
 ```bash
-# راه‌اندازی PostgreSQL با Docker
+# Start PostgreSQL with Docker
 docker compose up -d
 
-# تنظیم متغیرهای محیطی بک‌اند
+# Configure backend environment variables
 cp backend/.env.example backend/.env
 
-# اجرای سرور Go (Migrationها و ادمین پیش‌فرض خودکار اجرا می‌شوند)
+# Run the Go API server (migrations and default admin run automatically)
 cd backend
 go run ./cmd/api
 ```
 
-بررسی سلامت سرور: `http://localhost:8080/health`
+Health check: `http://localhost:8080/health`
 
-برای اتصال فرانت‌اند به بک‌اند Go، در ریشه پروژه فایل `.env` بسازید:
+To connect the frontend to the Go backend, create a `.env` file in the project root:
 
 ```env
 VITE_USE_MOCK=false
@@ -94,18 +95,18 @@ VITE_API_URL=http://localhost:8080/api/v1
 
 ---
 
-## ساختار پروژه
+## Project Structure
 
 ```text
 ├── public/
 ├── src/
-│   ├── api/                             # لایه ارتباط با بک‌اند (فعلاً Mock، آماده اتصال به Go)
+│   ├── api/
 │   │   ├── client.js
 │   │   ├── auth.api.js
 │   │   ├── products.api.js
 │   │   ├── orders.api.js
 │   │   └── users.api.js
-│   ├── components/                      # کامپوننت‌های فروشگاه
+│   ├── components/
 │   │   ├── AboutModal.jsx
 │   │   ├── AuthPage.jsx
 │   │   ├── CartDrawer.jsx
@@ -120,9 +121,9 @@ VITE_API_URL=http://localhost:8080/api/v1
 │   │   ├── SiteHeader.jsx
 │   │   └── UserPanelPage.jsx
 │   ├── context/
-│   │   └── AuthContext.jsx              # مدیریت وضعیت کاربر و ادمین
+│   │   └── AuthContext.jsx
 │   ├── features/
-│   │   └── admin/                       # ماژول کامل پنل ادمین (/admin)
+│   │   └── admin/
 │   │       ├── layout/
 │   │       │   ├── AdminLayout.jsx
 │   │       │   ├── AdminSidebar.jsx
@@ -145,28 +146,29 @@ VITE_API_URL=http://localhost:8080/api/v1
 │   │           ├── UsersManagePage.jsx
 │   │           └── SettingsPage.jsx
 │   ├── routes/
-│   │   └── AppRouter.jsx                # تعریف مسیرهای / و /admin/*
+│   │   └── AppRouter.jsx
 │   ├── data/
 │   │   └── products.js
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── index.css
-├── backend/                             # سرویس بک‌اند با Go + PostgreSQL
+├── backend/
 │   ├── cmd/api/main.go
 │   ├── internal/
 │   │   ├── config/
 │   │   ├── database/
-│   │   ├── middleware/                  # cors, auth (JWT/Cookie), admin
+│   │   ├── middleware/
 │   │   ├── auth/
-│   │   ├── products/                    # CRUD محصولات و دسته‌بندی‌ها
+│   │   ├── products/
 │   │   ├── orders/
-│   │   ├── users/                       # کاربران و تنظیمات فروشگاه
-│   │   └── upload/                      # آپلود تصاویر محصولات
-│   ├── migrations/                      # اسکریپت‌های SQL
+│   │   ├── users/
+│   │   └── upload/
+│   ├── migrations/
 │   ├── uploads/
 │   ├── .env.example
 │   └── go.mod
-├── docker-compose.yml                   # اجرای سریع PostgreSQL
+├── docker-compose.yml
+├── .env.example
 ├── vite.config.js
 └── package.json
 ```
